@@ -1,3 +1,111 @@
+# 🌿 GreenField – Real Estate Website
+
+A modern and responsive real estate platform built using React.js, Vite and Tailwind CSS. GreenField provides an elegant interface for discovering properties, exploring projects and connecting with real estate businesses.
+
+🔗 **Live Demo:** https://green-field-client.vercel.app/
+
+## ✨ Features
+
+- Modern and responsive landing page
+- Premium hero section and property showcase
+- Property/project listing
+- Detailed property pages
+- Property image galleries
+- WhatsApp integration
+- Direct call functionality
+- Customer enquiry forms
+- Site visit booking
+- Admin dashboard
+- Lead management interface
+- Responsive layouts
+
+## 🛠️ Tech Stack
+
+- React.js 19
+- Vite
+- Tailwind CSS 4
+- React Router
+- Axios
+- Lucide React
+
+## 📁 Project Structure
+
+```text
+GreenFieldClient/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── admin/
+│   │   └── leads/
+│   ├── config/
+│   ├── layouts/
+│   ├── pages/
+│   │   ├── admin/
+│   │   └── project/
+│   ├── services/
+│   ├── utils/
+│   ├── App.jsx
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## ⚙️ Getting Started
+
+### Prerequisites
+- Node.js
+- npm
+
+### Installation
+
+```bash
+git clone YOUR_CLIENT_REPOSITORY_URL
+cd GreenFieldClient
+npm install
+```
+
+### Environment Variables
+
+Create a `.env` file:
+
+```env
+VITE_API_URL=http://localhost:8706
+```
+
+### Run Development Server
+
+```bash
+npm run dev
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+## 🚀 Deployment
+
+The frontend is deployed on Vercel.
+
+1. Import the GitHub repository into Vercel.
+2. Configure `VITE_API_URL`.
+3. Deploy the application.
+
+## 🔗 Related Repository
+
+**Backend:** YOUR_SERVER_REPOSITORY_URL
+
+## 👨‍💻 Developer
+
+Developed as part of the GreenField Real Estate Management Platform.
+
+
+
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
