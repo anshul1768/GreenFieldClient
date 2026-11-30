@@ -61,7 +61,7 @@ GreenFieldClient/
 ### Installation
 
 ```bash
-git clone YOUR_CLIENT_REPOSITORY_URL
+git clone https://github.com/anshul1768/GreenFieldClient
 cd GreenFieldClient
 npm install
 ```
@@ -96,7 +96,7 @@ The frontend is deployed on Vercel.
 
 ## 🔗 Related Repository
 
-**Backend:** YOUR_SERVER_REPOSITORY_URL
+**Backend:** https://github.com/anshul1768/GreenField_Server
 
 ## 👨‍💻 Developer
 
