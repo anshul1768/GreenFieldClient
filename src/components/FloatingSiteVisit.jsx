@@ -175,38 +175,41 @@ const FloatingSiteVisit = () => {
       {isOpen && (
         <div
           onClick={closeModal}
-          className={`site-visit-overlay fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-4 py-6 backdrop-blur-sm ${
-            isClosing ? "site-visit-overlay-close" : ""
-          }`}
+          className={`site-visit-overlay fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-3 py-3 sm:px-4 sm:py-6 backdrop-blur-sm ${
+  isClosing ? "site-visit-overlay-close" : ""
+}`}
           onAnimationEnd={handleAnimationEnd}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`site-visit-modal relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#f7f7f2] p-6 shadow-2xl sm:p-8 ${
-              isClosing ? "site-visit-modal-close" : ""
-            }`}
+            className={`site-visit-modal relative max-h-[88dvh] sm:max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#f7f7f2] p-4 sm:p-8 shadow-2xl ${
+  isClosing ? "site-visit-modal-close" : ""
+}`}
           >
             {/* Close Button */}
-            <button
-              type="button"
-              onClick={closeModal}
-              disabled={isSubmitting || isClosing}
-              className="absolute right-5 top-5 text-2xl text-[#244c3a] disabled:opacity-40"
-            >
-              ×
-            </button>
+            <div className="sticky top-0 z-30 -mt-4 -mx-4 mb-2 flex justify-end bg-[#f7f7f2] px-4 pt-2 sm:-mt-8 sm:-mx-8 sm:px-8 sm:pt-4">
+  <button
+    type="button"
+    onClick={closeModal}
+    disabled={isSubmitting || isClosing}
+    aria-label="Close site visit form"
+    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#244c3a]/10 text-2xl leading-none text-[#244c3a] transition hover:bg-[#244c3a] hover:text-white disabled:opacity-40"
+  >
+    ×
+  </button>
+</div>
 
             <span className="text-xs font-semibold tracking-[0.25em] text-[#244c3a]">
               GREEN FIELD REAL ESTATE
             </span>
 
-            <h2 className="mt-3 font-serif text-3xl text-[#1c2922]">
-              Book Your Site Visit
-            </h2>
+            <h2 className="mt-2 sm:mt-3 font-serif text-2xl sm:text-3xl text-[#1c2922]">
+  Book Your Site Visit
+</h2>
 
-            <p className="mt-2 text-sm leading-6 text-[#6c776f]">
-              Share your details and our team will get in touch with you.
-            </p>
+            <p className="mt-1 sm:mt-2 text-xs sm:text-sm leading-5 sm:leading-6 text-[#6c776f]">
+  Share your details and our team will get in touch with you.
+</p>
 
             {/* Success */}
             {successMessage && (
@@ -224,7 +227,7 @@ const FloatingSiteVisit = () => {
 
             <form
               onSubmit={handleSubmit}
-              className="mt-7 space-y-4"
+              className="mt-5 sm:mt-7 space-y-3 sm:space-y-4"
             >
               {/* Name */}
               <div>
@@ -240,7 +243,7 @@ const FloatingSiteVisit = () => {
                   placeholder="Enter your full name"
                   required
                   minLength={3}
-                  className="w-full rounded-xl border border-[#244c3a]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#244c3a]"
+                  className="w-full rounded-xl border border-[#244c3a]/15 bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-sm outline-none focus:border-[#244c3a]"
                 />
               </div>
 
@@ -259,7 +262,7 @@ const FloatingSiteVisit = () => {
                   pattern="[0-9]{10}"
                   maxLength={10}
                   required
-                  className="w-full rounded-xl border border-[#244c3a]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#244c3a]"
+                  className="w-full rounded-xl border border-[#244c3a]/15 bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-sm outline-none focus:border-[#244c3a]"
                 />
               </div>
 
@@ -275,7 +278,7 @@ const FloatingSiteVisit = () => {
                   value={formData.customerEmail}
                   onChange={handleChange}
                   placeholder="Enter your email"
-                  className="w-full rounded-xl border border-[#244c3a]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#244c3a]"
+                  className="w-full rounded-xl border border-[#244c3a]/15 bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-sm outline-none focus:border-[#244c3a]"
                 />
               </div>
 
@@ -352,7 +355,7 @@ const FloatingSiteVisit = () => {
               <button
                 type="submit"
                 disabled={isSubmitting || isLoading || projects.length === 0}
-                className="w-full rounded-full bg-[#244c3a] py-4 text-sm font-semibold text-white transition hover:bg-[#142e23] disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-full bg-[#244c3a] py-3 sm:py-4 text-sm font-semibold text-white transition hover:bg-[#142e23] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting
                   ? "Submitting..."
