@@ -11,9 +11,14 @@ import MainLayout from "./layouts/MainLayout.jsx";
 import CreateProperty from "./pages/admin/CreateProperty.jsx";
 import Leads from "./components/leads/Leads.jsx";
 import LeadDetail from "./components/leads/LeadDetail.jsx";
+import Properties from "./pages/admin/Properties.jsx";
+import EditProperty from "./pages/admin/EditProperty.jsx";
+import ScrollRevealProvider from "./components/ScrollRevealProvider.jsx";
+import AwardsDetail from "./pages/project/AwardsDetail.jsx";
 const App = () => {
   return (
     <BrowserRouter>
+    <ScrollRevealProvider/>
       <Routes>
         {/* Public Website */}
         <Route element={<MainLayout />}>
@@ -22,6 +27,7 @@ const App = () => {
 
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/register" element={<AdminRegister />} />
+          <Route path="/awardsdetail" element={<AwardsDetail/>}/>
         </Route>
 
         {/* Admin Panel */}
@@ -30,6 +36,9 @@ const App = () => {
           <Route path="/admin/create-property" element={<CreateProperty/>}/>
           <Route path="/admin/leads" element={<Leads/>}/>
           <Route path="/admin/leads/:id" element={<LeadDetail/>}/>
+          <Route path="/admin/properties" element={<Properties/>}/>
+          <Route path="/admin/properties/:id/edit" element={<EditProperty/>}/>
+
           
         </Route>
       </Routes>

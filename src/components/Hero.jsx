@@ -1,3 +1,4 @@
+
 const Hero = () => {
   const features = [
     {
@@ -48,31 +49,33 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative isolate overflow-hidden bg-[#f7f7f2]"
+      className="relative isolate overflow-hidden bg-[#0B0B0B] text-white"
     >
       {/* Background image */}
       <div className="absolute inset-0 -z-10">
         <img
           src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
           alt="Modern luxury home surrounded by greenery"
+          fetchPriority="high"
           className="h-full w-full object-cover object-center"
         />
 
-        {/* Image overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#f7f7f2] via-[#f7f7f2]/95 via-[48%] to-transparent" />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-[#142e23]/25 via-transparent to-transparent" />
+        {/* Dark overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0B] via-[#0B0B0B]/95 via-[55%] to-[#0B0B0B]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-transparent to-[#0B0B0B]/20" />
       </div>
 
       {/* Hero content */}
-      <div className="mx-auto flex min-h-[620px] max-w-7xl items-center px-5 pb-36 pt-20 sm:px-8 sm:pb-40 lg:min-h-[700px] lg:px-12 lg:pb-44 lg:pt-24">
-
-        <div className="max-w-2xl">
+      <div className="mx-auto flex min-h-[720px] max-w-7xl items-center px-5 pb-64 pt-24 sm:min-h-[750px] sm:px-8 sm:pb-52 lg:min-h-[780px] lg:px-12 lg:pb-48 lg:pt-28">
+        <div className="max-w-3xl">
 
           {/* Badge */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#244c3a]/10 bg-[#e9efe8]/90 px-4 py-2">
+          <div
+            data-reveal
+            className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#C5A15A]/40 bg-black/40 px-4 py-2.5 backdrop-blur-md"
+          >
             <svg
-              className="h-4 w-4 text-[#244c3a]"
+              className="h-4 w-4 text-[#C5A15A]"
               viewBox="0 0 24 24"
               fill="currentColor"
             >
@@ -85,35 +88,42 @@ const Hero = () => {
               />
             </svg>
 
-            <span className="text-xs font-medium tracking-wide text-[#244c3a] sm:text-sm">
-              Live Better · Invest Smarter
+            <span className="text-xs font-medium tracking-[0.15em] text-[#D5B46A] sm:text-sm">
+              LIVE BETTER · INVEST SMARTER
             </span>
           </div>
 
           {/* Heading */}
-          <h1 className="font-serif text-5xl font-medium leading-[1.05] tracking-[-0.04em] text-[#1c2922] sm:text-6xl md:text-7xl lg:text-[82px]">
+          <h1
+            data-reveal
+            className="font-serif text-5xl font-medium leading-[1.08] tracking-[-0.04em] text-[#F5F5F5] sm:text-6xl md:text-7xl lg:text-[84px]"
+          >
             Find Your
             <br />
             Dream Home
             <br />
-            <span className="italic text-[#244c3a]">
+            <span className="italic text-[#C5A15A]">
               with Green Field.
             </span>
           </h1>
 
           {/* Description */}
-          <p className="mt-6 max-w-lg text-base leading-7 text-[#6c776f] sm:text-lg sm:leading-8">
+          <p
+            data-reveal
+            className="mt-7 max-w-xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8"
+          >
             Discover exceptional properties, thoughtfully chosen
             locations, and spaces where your next chapter begins.
           </p>
 
           {/* CTA buttons */}
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-
-            {/* Explore Projects */}
+          <div
+            data-reveal
+            className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center"
+          >
             <a
               href="#projects"
-              className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#244c3a] px-7 py-4 text-sm font-medium text-[#f7f7f2] transition-all duration-300 hover:bg-[#142e23] hover:shadow-xl sm:w-fit"
+              className="group inline-flex min-h-14 items-center justify-center gap-4 rounded-full bg-[#C5A15A] px-8 py-4 text-sm font-semibold text-[#101010] transition-all duration-300 hover:bg-[#D5B46A] hover:shadow-[0_8px_30px_rgba(197,161,90,0.2)] sm:w-fit"
             >
               Explore Projects
 
@@ -131,20 +141,19 @@ const Hero = () => {
               </svg>
             </a>
 
-            {/* Contact CTA */}
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-3 rounded-full border border-[#244c3a]/30 bg-[#f7f7f2]/70 px-7 py-4 text-sm font-medium text-[#244c3a] transition-all duration-300 hover:bg-[#e9efe8] sm:w-fit"
+              className="inline-flex min-h-14 items-center justify-center rounded-full border border-[#C5A15A]/60 bg-black/20 px-8 py-4 text-sm font-medium text-[#E5D3AA] backdrop-blur-sm transition-all duration-300 hover:border-[#C5A15A] hover:bg-[#C5A15A]/10 sm:w-fit"
             >
               Get In Touch
             </a>
           </div>
 
-          {/* Small supporting text */}
-          <div className="mt-7 flex items-center gap-3">
-            <div className="h-px w-10 bg-[#244c3a]/40" />
+          {/* Supporting text */}
+          <div data-reveal className="mt-9 flex items-center gap-4">
+            <div className="h-px w-12 bg-[#C5A15A]/70" />
 
-            <p className="text-xs tracking-wide text-[#6c776f] sm:text-sm">
+            <p className="text-xs tracking-wide text-white/55 sm:text-sm">
               Your future begins with the right address.
             </p>
           </div>
@@ -152,33 +161,32 @@ const Hero = () => {
       </div>
 
       {/* Features strip */}
-      <div className="absolute bottom-5 left-1/2 z-10 w-[calc(100%-2rem)] max-w-7xl -translate-x-1/2 sm:bottom-8 sm:w-[calc(100%-4rem)] lg:bottom-10 lg:w-[calc(100%-6rem)]">
-
-        <div className="grid grid-cols-2 gap-0 overflow-hidden rounded-2xl border border-white/50 bg-[#f7f7f2]/95 shadow-xl backdrop-blur-xl md:grid-cols-4">
+      <div className="absolute bottom-5 left-1/2 z-10 w-[calc(100%-2rem)] -translate-x-1/2 sm:bottom-8 sm:w-[calc(100%-4rem)] lg:bottom-10 lg:w-[calc(100%-6rem)] max-w-7xl">
+        <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-[#C5A15A]/25 bg-[#111111]/95 shadow-2xl backdrop-blur-xl md:grid-cols-4">
 
           {features.map((feature, index) => (
             <div
+              data-reveal
               key={feature.title}
-              className={`flex items-center gap-3 p-4 sm:gap-4 sm:p-5 lg:p-6 ${
-                index % 2 === 0 ? "border-r border-[#244c3a]/10" : ""
-              } ${
-                index < 2 ? "border-b border-[#244c3a]/10 md:border-b-0" : ""
-              } ${
-                index === 1 ? "md:border-r" : ""
-              } ${
-                index === 2 ? "md:border-r border-[#244c3a]/10" : ""
-              }`}
+              className={`
+                flex min-w-0 items-center gap-3 p-3.5
+                sm:gap-4 sm:p-5 lg:p-6
+                ${index % 2 === 0 ? "border-r border-[#C5A15A]/15" : ""}
+                ${index < 2 ? "border-b border-[#C5A15A]/15 md:border-b-0" : ""}
+                ${index === 1 ? "md:border-r" : ""}
+                ${index === 2 ? "md:border-r md:border-[#C5A15A]/15" : ""}
+              `}
             >
-              <div className="h-8 w-8 shrink-0 text-[#244c3a] sm:h-10 sm:w-10">
+              <div className="h-8 w-8 shrink-0 text-[#C5A15A] sm:h-10 sm:w-10">
                 {feature.icon}
               </div>
 
               <div className="min-w-0">
-                <h3 className="text-xs font-semibold text-[#1c2922] sm:text-sm lg:text-base">
+                <h3 className="text-xs font-semibold leading-5 text-[#F5F5F5] sm:text-sm lg:text-base">
                   {feature.title}
                 </h3>
 
-                <p className="mt-1 text-[10px] leading-4 text-[#6c776f] sm:text-xs lg:text-sm">
+                <p className="mt-1 text-[10px] leading-4 text-white/50 sm:text-xs lg:text-sm">
                   {feature.subtitle}
                 </p>
               </div>

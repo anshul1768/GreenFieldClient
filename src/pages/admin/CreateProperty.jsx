@@ -92,19 +92,18 @@ const CreateProperty = () => {
 
   // Multiple image previews
   useEffect(() => {
-    const previews = images.map((image) => ({
-      file: image,
-      url: URL.createObjectURL(image),
-    }));
+  const previews = images.map((image) => ({
+    file: image.file,
+    name: image.name,
+    url: URL.createObjectURL(image.file),
+  }));
 
-    setImagePreviews(previews);
+  setImagePreviews(previews);
 
-    return () => {
-      previews.forEach((item) =>
-        URL.revokeObjectURL(item.url)
-      );
-    };
-  }, [images]);
+  return () => {
+    previews.forEach((item) => URL.revokeObjectURL(item.url));
+  };
+}, [images]);
 
   // Add Amenity
   const addAmenity = () => {
@@ -210,6 +209,8 @@ const CreateProperty = () => {
   };
 
   // Multiple image validation
+  
+  // Multiple image validation
   const handleImages = (files) => {
     const selected = Array.from(files || []);
 
@@ -225,7 +226,22 @@ const CreateProperty = () => {
       setError("");
     }
 
-    setImages((prev) => [...prev, ...validFiles]);
+    setImages((prev) => [
+      ...prev,
+      ...validFiles.map((file) => ({
+        file,
+        name: "",
+      })),
+    ]);
+  };
+
+  // Image name update function
+  const handleImageName = (index, value) => {
+    setImages((prev) =>
+      prev.map((image, i) =>
+        i === index ? { ...image, name: value } : image
+      )
+    );
   };
 
   // Remove selected image
@@ -251,6 +267,10 @@ const CreateProperty = () => {
       setError("Please upload at least one property image.");
       return;
     }
+    if (images.some((image) => !image.name.trim())) {
+  setError("Please enter a name for every property image.");
+  return;
+}
 
     if (!formData.propertyName.trim() ||
         !formData.propertyLocation.trim()) {
@@ -280,8 +300,13 @@ data.append("connectivity", JSON.stringify(formData.connectivity));
 data.append("thumbnail", thumbnail);
 
 images.forEach((image) => {
-  data.append("images", image);
+  data.append("images", image.file);
 });
+
+data.append(
+  "imageNames",
+  JSON.stringify(images.map((image) => image.name.trim()))
+);
 
       // Change endpoint according to your backend route.
       const response = await api.post(
@@ -647,35 +672,45 @@ images.forEach((image) => {
               </label>
 
               {imagePreviews.length > 0 && (
-                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                  {imagePreviews.map((item, index) => (
-                    <div
-                      key={`${item.file.name}-${index}`}
-                      className="group relative overflow-hidden rounded-xl"
-                    >
-                      <img
-                        src={item.url}
-                        alt={`Property ${index + 1}`}
-                        className="h-32 w-full object-cover sm:h-36"
-                      />
+  <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {imagePreviews.map((item, index) => (
+      <div
+        key={`${item.file.name}-${index}`}
+        className="overflow-hidden rounded-xl border border-[#244c3a]/15 bg-white"
+      >
+        <div className="relative">
+          <img
+            src={item.url}
+            alt={item.name || `Property image ${index + 1}`}
+            className="h-44 w-full object-cover"
+          />
 
-                      <button
-                        type="button"
-                        onClick={() => removeImage(index)}
-                        className="absolute right-2 top-2 rounded-full bg-red-500 p-2 text-white opacity-100 transition hover:bg-red-600 sm:opacity-0 sm:group-hover:opacity-100"
-                      >
-                        <X size={15} />
-                      </button>
+          <button
+            type="button"
+            onClick={() => removeImage(index)}
+            className="absolute right-2 top-2 rounded-full bg-red-500 p-2 text-white hover:bg-red-600"
+          >
+            <X size={15} />
+          </button>
+        </div>
 
-                      <div className="absolute bottom-0 w-full bg-black/50 px-2 py-1">
-                        <p className="truncate text-xs text-white">
-                          {item.file.name}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+        <div className="p-3">
+          <label className={labelClass}>
+            Image Name *
+          </label>
+
+          <input
+            type="text"
+            value={item.name}
+            onChange={(e) => handleImageName(index, e.target.value)}
+            placeholder="e.g. Gym, Swimming Pool, Garden"
+            className={inputClass}
+          />
+        </div>
+      </div>
+    ))}
+  </div>
+)}
             </div>
 
           </section>
@@ -961,6 +996,6 @@ images.forEach((image) => {
       </main>
     </div>
   );
-};
 
+}
 export default CreateProperty;

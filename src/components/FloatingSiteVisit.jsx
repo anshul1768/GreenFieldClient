@@ -16,15 +16,18 @@ const initialFormData = {
 
 const FloatingSiteVisit = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
+
   const [projects, setProjects] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
   const [formData, setFormData] = useState(initialFormData);
 
-  // Fetch all available projects
+  // Fetch projects
   useEffect(() => {
     const fetchProjects = async () => {
       try {
@@ -48,6 +51,24 @@ const FloatingSiteVisit = () => {
     fetchProjects();
   }, []);
 
+  // Automatically open popup after scrolling
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 100) {
+        setIsOpen(true);
+        window.removeEventListener("scroll", handleScroll);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   // Handle form inputs
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -68,12 +89,23 @@ const FloatingSiteVisit = () => {
     setSuccessMessage("");
   };
 
-  // Close modal
+  // Close modal with animation
   const closeModal = () => {
-    if (isSubmitting) return;
+    if (isSubmitting || isClosing) return;
 
-    setIsOpen(false);
-    resetForm();
+    setIsClosing(true);
+  };
+
+  // Remove modal after closing animation
+  const handleAnimationEnd = (e) => {
+    if (
+      e.target === e.currentTarget &&
+      isClosing
+    ) {
+      setIsOpen(false);
+      setIsClosing(false);
+      resetForm();
+    }
   };
 
   // Submit site visit booking
@@ -107,10 +139,9 @@ const FloatingSiteVisit = () => {
 
       setFormData(initialFormData);
 
-      // Close modal after successful booking
+      // Close after success
       setTimeout(() => {
-        setIsOpen(false);
-        setSuccessMessage("");
+        setIsClosing(true);
       }, 2000);
 
     } catch (error) {
@@ -131,10 +162,11 @@ const FloatingSiteVisit = () => {
       <button
         onClick={() => {
           setIsOpen(true);
+          setIsClosing(false);
           setErrorMessage("");
           setSuccessMessage("");
         }}
-        className="fixed bottom-6 right-5 z-[60] flex items-center gap-3 rounded-full bg-[#244c3a] px-5 py-4 text-sm font-semibold text-white shadow-2xl transition-all hover:-translate-y-1 hover:bg-[#142e23] sm:bottom-8 sm:right-8"
+        className="site-visit-button fixed bottom-6 right-5 z-[60] flex items-center gap-3 rounded-full bg-[#244c3a] px-5 py-4 text-sm font-semibold text-white shadow-2xl transition-all hover:-translate-y-1 hover:bg-[#142e23] sm:bottom-8 sm:right-8"
       >
         Book a Site Visit →
       </button>
@@ -143,17 +175,22 @@ const FloatingSiteVisit = () => {
       {isOpen && (
         <div
           onClick={closeModal}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-4 py-6 backdrop-blur-sm"
+          className={`site-visit-overlay fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-4 py-6 backdrop-blur-sm ${
+            isClosing ? "site-visit-overlay-close" : ""
+          }`}
+          onAnimationEnd={handleAnimationEnd}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#f7f7f2] p-6 shadow-2xl sm:p-8"
+            className={`site-visit-modal relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#f7f7f2] p-6 shadow-2xl sm:p-8 ${
+              isClosing ? "site-visit-modal-close" : ""
+            }`}
           >
             {/* Close Button */}
             <button
               type="button"
               onClick={closeModal}
-              disabled={isSubmitting}
+              disabled={isSubmitting || isClosing}
               className="absolute right-5 top-5 text-2xl text-[#244c3a] disabled:opacity-40"
             >
               ×
@@ -171,14 +208,14 @@ const FloatingSiteVisit = () => {
               Share your details and our team will get in touch with you.
             </p>
 
-            {/* Success Message */}
+            {/* Success */}
             {successMessage && (
               <div className="mt-5 rounded-xl bg-green-100 p-3 text-sm text-green-800">
                 {successMessage}
               </div>
             )}
 
-            {/* Error Message */}
+            {/* Error */}
             {errorMessage && (
               <div className="mt-5 rounded-xl bg-red-100 p-3 text-sm text-red-700">
                 {errorMessage}
@@ -189,7 +226,7 @@ const FloatingSiteVisit = () => {
               onSubmit={handleSubmit}
               className="mt-7 space-y-4"
             >
-              {/* Customer Name */}
+              {/* Name */}
               <div>
                 <label className="mb-2 block text-sm font-medium text-[#1c2922]">
                   Full Name *

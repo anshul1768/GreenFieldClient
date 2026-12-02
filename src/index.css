@@ -2,13 +2,23 @@
 
 @import "tailwindcss";
 
-:root {
+/* :root {
   --green-primary: #244c3a;
   --green-dark: #142e23;
   --green-light: #e9efe8;
   --cream: #f7f7f2;
   --text-primary: #1c2922;
   --text-secondary: #6c776f;
+} */
+
+
+:root {
+  --green-primary: #C9A24A; /* Gold */
+  --green-dark: #0B0B0B;    /* Deep Black */
+  --green-light: #F5E9C8;   /* Light Gold */
+  --cream: #121212;         /* Dark Background */
+  --text-primary: #F5F5F5;  /* White */
+  --text-secondary: #A6A6A6; /* Grey */
 }
 
 * {
@@ -40,4 +50,177 @@ a {
 ::selection {
   background: #244c3a;
   color: white;
+}
+
+/* scroll reveal */
+
+/* Scroll Reveal Animation */
+
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(70px);
+  filter: blur(4px);
+
+  transition:
+    opacity 1.5s ease,
+    transform 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.5s ease;
+
+  will-change: opacity, transform, filter;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* Site Visit Modal Overlay */
+.site-visit-overlay {
+  animation: overlayFadeIn 1.2s ease forwards;
+}
+
+/* Modal Animation */
+.site-visit-modal {
+  animation: modalReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: center;
+}
+
+/* Overlay Fade */
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Modal Reveal */
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.94);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+
+/* Floating Site Visit Button */
+.site-visit-button {
+  animation: floatingButton 4s ease-in-out infinite;
+}
+
+@keyframes floatingButton {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Modal Overlay Opening */
+.site-visit-overlay {
+  animation: overlayFadeIn 1.2s ease forwards;
+}
+
+/* Modal Opening */
+.site-visit-modal {
+  animation: modalReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: center;
+}
+
+/* Overlay Closing */
+.site-visit-overlay-close {
+  animation: overlayFadeOut 0.8s ease forwards;
+  pointer-events: none;
+}
+
+/* Modal Closing */
+.site-visit-modal-close {
+  animation: modalHide 0.8s ease forwards;
+}
+
+/* Open Animations */
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.94);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Close Animations */
+@keyframes overlayFadeOut {
+  from {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+}
+
+@keyframes modalHide {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+    filter: blur(4px);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .site-visit-button,
+  .site-visit-overlay,
+  .site-visit-modal {
+    animation: none !important;
+  }
 }
