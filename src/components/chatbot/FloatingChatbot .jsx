@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState ,useEffect,useRef } from "react";
 import {
   Bot,
   MessageCircle,
@@ -9,8 +9,26 @@ import {
 } from "lucide-react";
 
 const FloatingChatbot = () => {
+    const chatbotRef=useRef(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
+  useEffect(() => {
+  const handleOutsideClick = (event) => {
+    if (
+      isOpen &&
+      chatbotRef.current &&
+      !chatbotRef.current.contains(event.target)
+    ) {
+      closeChatbot();
+    }
+  };
+
+  document.addEventListener("mousedown", handleOutsideClick);
+
+  return () => {
+    document.removeEventListener("mousedown", handleOutsideClick);
+  };
+}, [isOpen]);
 
   const openChatbot = () => {
     setIsOpen(true);
@@ -52,7 +70,15 @@ const FloatingChatbot = () => {
               ? "chatbot-modal-close"
               : "chatbot-modal-open"
           }`}
+          
         >
+            <div
+  ref={chatbotRef}
+  onAnimationEnd={handleAnimationEnd}
+  className={`fixed bottom-24 right-3 z-[110] w-[calc(100%-24px)] max-w-[380px] sm:bottom-28 sm:right-8 sm:w-[380px] ${
+    isClosing ? "chatbot-modal-close" : "chatbot-modal-open"
+  }`}
+></div>
           <div className="flex max-h-[min(75dvh,560px)] flex-col overflow-hidden rounded-2xl border border-[#C6A15B]/30 bg-[#111111] shadow-[0_15px_60px_rgba(0,0,0,0.5)]">
 
             {/* Header */}
