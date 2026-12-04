@@ -7,14 +7,13 @@ import FloatingSiteVisit from "../components/FloatingSiteVisit";
 import WhyChooseUs from "../components/home/WhyChooseUS";
 import Testimonials from "../components/home/Testimonials";
 import Awards from "../components/home/Awards";
+import FloatingChatbot from "../components/chatbot/FloatingChatbot ";
 
 const Home = () => {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#0D0D0B] text-white">
+    <main className="relative min-h-screen bg-[#0D0D0B] text-white">
 
-      {/* =================================
-          PREMIUM GOLD BACKGROUND
-      ================================== */}
+      {/* Premium Gold Background */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
 
         {/* Base Background */}
@@ -37,12 +36,11 @@ const Home = () => {
 
       </div>
 
-      {/* =================================
-          HOMEPAGE CONTENT
-      ================================== */}
+      {/* Homepage Content */}
       <div className="relative z-10">
 
         <FloatingSiteVisit />
+        <FloatingChatbot />
 
         <Hero />
 

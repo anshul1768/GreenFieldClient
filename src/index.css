@@ -234,3 +234,63 @@ a {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+
+
+/* Chatbot Overlay */
+.chatbot-overlay-open {
+  animation: chatbotFadeIn 0.25s ease forwards;
+}
+
+.chatbot-overlay-close {
+  animation: chatbotFadeOut 0.25s ease forwards;
+}
+
+/* Chatbot Modal */
+.chatbot-modal-open {
+  animation: chatbotSlideUp 0.3s ease forwards;
+}
+
+.chatbot-modal-close {
+  animation: chatbotSlideDown 0.25s ease forwards;
+}
+
+@keyframes chatbotFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes chatbotFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes chatbotSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chatbotSlideDown {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+}
