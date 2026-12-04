@@ -59,76 +59,143 @@ const Testimonials = () => {
         </div>
 
         {/* Testimonial Cards */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        
+{/* Testimonial Cards */}
 
-          {testimonials.map((testimonial, index) => (
-            <article
-              data-reveal
-              key={index}
-              style={{
-                transitionDelay: `${index * 150}ms`,
-              }}
-              className="group relative flex min-w-0 flex-col border border-white/10 bg-[#171714] p-6 transition-all duration-500 hover:border-[#C5A15A]/40 hover:bg-[#1C1A15] sm:p-8"
-            >
+{/* Mobile Carousel */}
+<div className="md:hidden -mx-4 px-4">
+  <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 scrollbar-hide">
 
-              {/* Quote Icon */}
-              <div className="mb-6 flex items-center justify-between">
-                <Quote
-                  size={34}
-                  strokeWidth={1.2}
-                  className="text-[#C5A15A]/70"
-                />
+    {testimonials.map((testimonial, index) => (
+      <article
+        key={index}
+        className="group relative flex min-w-[88%] snap-center flex-col border border-white/10 bg-[#171714] p-6 transition-all duration-500 hover:border-[#C5A15A]/40 hover:bg-[#1C1A15]"
+      >
+        {/* Quote Icon */}
+        <div className="mb-6 flex items-center justify-between">
+          <Quote
+            size={34}
+            strokeWidth={1.2}
+            className="text-[#C5A15A]/70"
+          />
 
-                <div className="flex gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      size={13}
-                      fill="#C5A15A"
-                      stroke="#C5A15A"
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Review */}
-              <p className="flex-1 font-serif text-lg leading-8 text-white/80 sm:text-xl">
-                “{testimonial.review}”
-              </p>
-
-              {/* Divider */}
-              <div className="my-7 h-px w-full bg-white/10" />
-
-              {/* Client Details */}
-              <div className="flex items-center gap-4">
-
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C5A15A]/40 bg-[#C5A15A]/10 font-serif text-lg text-[#C5A15A]">
-                  {testimonial.initials}
-                </div>
-
-                <div className="min-w-0">
-                  <h3 className="truncate text-sm font-semibold text-white">
-                    {testimonial.name}
-                  </h3>
-
-                  <p className="mt-1 text-xs text-white/40">
-                    {testimonial.role}
-                  </p>
-
-                  <p className="mt-1 text-xs text-[#C5A15A]/80">
-                    {testimonial.location}
-                  </p>
-                </div>
-
-              </div>
-
-              {/* Bottom Hover Line */}
-              <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#C5A15A] transition-all duration-500 group-hover:w-full" />
-
-            </article>
-          ))}
-
+          <div className="flex gap-1">
+            {[...Array(5)].map((_, i) => (
+              <Star
+                key={i}
+                size={13}
+                fill="#C5A15A"
+                stroke="#C5A15A"
+              />
+            ))}
+          </div>
         </div>
+
+        {/* Review */}
+        <p className="flex-1 font-serif text-lg leading-8 text-white/80">
+          “{testimonial.review}”
+        </p>
+
+        {/* Divider */}
+        <div className="my-7 h-px w-full bg-white/10" />
+
+        {/* Client Details */}
+        <div className="flex items-center gap-4">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C5A15A]/40 bg-[#C5A15A]/10 font-serif text-lg text-[#C5A15A]">
+            {testimonial.initials}
+          </div>
+
+          <div className="min-w-0">
+            <h3 className="truncate text-sm font-semibold text-white">
+              {testimonial.name}
+            </h3>
+
+            <p className="mt-1 text-xs text-white/40">
+              {testimonial.role}
+            </p>
+
+            <p className="mt-1 text-xs text-[#C5A15A]/80">
+              {testimonial.location}
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom Hover Line */}
+        <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#C5A15A] transition-all duration-500 group-hover:w-full" />
+      </article>
+    ))}
+
+  </div>
+
+  <p className="mt-2 text-center text-xs tracking-[0.25em] text-[#C5A15A]/60">
+    SWIPE TO EXPLORE →
+  </p>
+</div>
+
+{/* Desktop Grid */}
+<div className="hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+
+  {testimonials.map((testimonial, index) => (
+    <article
+      data-reveal
+      key={index}
+      style={{ transitionDelay: `${index * 150}ms` }}
+      className="group relative flex min-w-0 flex-col border border-white/10 bg-[#171714] p-6 transition-all duration-500 hover:border-[#C5A15A]/40 hover:bg-[#1C1A15] sm:p-8"
+    >
+      {/* Quote Icon */}
+      <div className="mb-6 flex items-center justify-between">
+        <Quote
+          size={34}
+          strokeWidth={1.2}
+          className="text-[#C5A15A]/70"
+        />
+
+        <div className="flex gap-1">
+          {[...Array(5)].map((_, i) => (
+            <Star
+              key={i}
+              size={13}
+              fill="#C5A15A"
+              stroke="#C5A15A"
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Review */}
+      <p className="flex-1 font-serif text-lg leading-8 text-white/80 sm:text-xl">
+        “{testimonial.review}”
+      </p>
+
+      <div className="my-7 h-px w-full bg-white/10" />
+
+      {/* Client Details */}
+      <div className="flex items-center gap-4">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C5A15A]/40 bg-[#C5A15A]/10 font-serif text-lg text-[#C5A15A]">
+          {testimonial.initials}
+        </div>
+
+        <div className="min-w-0">
+          <h3 className="truncate text-sm font-semibold text-white">
+            {testimonial.name}
+          </h3>
+
+          <p className="mt-1 text-xs text-white/40">
+            {testimonial.role}
+          </p>
+
+          <p className="mt-1 text-xs text-[#C5A15A]/80">
+            {testimonial.location}
+          </p>
+        </div>
+      </div>
+
+      <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#C5A15A] transition-all duration-500 group-hover:w-full" />
+    </article>
+  ))}
+
+</div>
+
 
         {/* Bottom Statement */}
         <div

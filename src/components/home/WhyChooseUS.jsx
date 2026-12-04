@@ -69,55 +69,105 @@ const WhyChooseUs = () => {
         </div>
 
         {/* Feature Cards */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-px lg:overflow-hidden lg:border lg:border-white/10 lg:bg-white/10">
+        
+{/* Feature Cards */}
 
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
+{/* Mobile Horizontal Carousel */}
+<div className="md:hidden -mx-4 px-4">
+  <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 scrollbar-hide">
 
-            return (
-              <div
-                data-reveal
-                key={feature.number}
-                style={{
-                  transitionDelay: `${index * 120}ms`,
-                }}
-                className="group relative min-w-0 overflow-hidden border border-white/10 bg-[#151512] p-5 transition-all duration-700 hover:border-[#C5A15A]/40 hover:bg-[#1D1B16] sm:p-7 lg:min-h-[310px] lg:rounded-none lg:border-0 lg:p-8"
-              >
+    {features.map((feature, index) => {
+      const Icon = feature.icon;
 
-                {/* Number and Icon */}
-                <div className="mb-7 flex items-center justify-between sm:mb-10 lg:mb-12">
+      return (
+        <div
+          key={feature.number}
+          className="group relative min-w-[85%] snap-center overflow-hidden border border-white/10 bg-[#151512] p-6 transition-all duration-500 hover:border-[#C5A15A]/40 hover:bg-[#1D1B16]"
+        >
+          {/* Number and Icon */}
+          <div className="mb-10 flex items-center justify-between">
+            <span className="text-[11px] tracking-[0.2em] text-white/35">
+              {feature.number}
+            </span>
 
-                  <span className="text-[11px] tracking-[0.2em] text-white/35">
-                    {feature.number}
-                  </span>
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C5A15A]/25 bg-[#C5A15A]/[0.06]">
+              <Icon
+                size={21}
+                strokeWidth={1.4}
+                className="text-[#C5A15A] transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+          </div>
 
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C5A15A]/25 bg-[#C5A15A]/[0.06] sm:h-11 sm:w-11">
-                    <Icon
-                      size={21}
-                      strokeWidth={1.4}
-                      className="text-[#C5A15A] transition-transform duration-500 group-hover:scale-110"
-                    />
-                  </div>
+          {/* Content */}
+          <h3 className="font-serif text-2xl leading-snug text-white transition-colors duration-300 group-hover:text-[#C5A15A]">
+            {feature.title}
+          </h3>
 
-                </div>
+          <p className="mt-4 text-sm leading-7 text-white/50">
+            {feature.description}
+          </p>
 
-                {/* Content */}
-                <h3 className="font-serif text-xl leading-snug text-white transition-colors duration-300 group-hover:text-[#C5A15A] sm:text-2xl">
-                  {feature.title}
-                </h3>
-
-                <p className="mt-3 text-[13px] leading-6 text-white/50 sm:mt-4 sm:text-sm sm:leading-7">
-                  {feature.description}
-                </p>
-
-                {/* Hover Line */}
-                <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#C5A15A] transition-all duration-500 group-hover:w-full" />
-
-              </div>
-            );
-          })}
-
+          {/* Hover Line */}
+          <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#C5A15A] transition-all duration-500 group-hover:w-full" />
         </div>
+      );
+    })}
+
+  </div>
+
+  <p className="mt-2 text-center text-xs tracking-[0.25em] text-[#C5A15A]/60">
+    SWIPE TO EXPLORE →
+  </p>
+</div>
+
+{/* Desktop Grid */}
+<div className="hidden gap-px overflow-hidden border border-white/10 bg-white/10 md:grid md:grid-cols-2 lg:grid-cols-4">
+
+  {features.map((feature, index) => {
+    const Icon = feature.icon;
+
+    return (
+      <div
+        data-reveal
+        key={feature.number}
+        style={{
+          transitionDelay: `${index * 120}ms`,
+        }}
+        className="group relative min-w-0 overflow-hidden bg-[#151512] p-7 transition-all duration-700 hover:bg-[#1D1B16] lg:min-h-[310px] lg:p-8"
+      >
+        {/* Number and Icon */}
+        <div className="mb-10 flex items-center justify-between lg:mb-12">
+          <span className="text-[11px] tracking-[0.2em] text-white/35">
+            {feature.number}
+          </span>
+
+          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C5A15A]/25 bg-[#C5A15A]/[0.06]">
+            <Icon
+              size={21}
+              strokeWidth={1.4}
+              className="text-[#C5A15A] transition-transform duration-500 group-hover:scale-110"
+            />
+          </div>
+        </div>
+
+        {/* Content */}
+        <h3 className="font-serif text-2xl leading-snug text-white transition-colors duration-300 group-hover:text-[#C5A15A]">
+          {feature.title}
+        </h3>
+
+        <p className="mt-4 text-sm leading-7 text-white/50">
+          {feature.description}
+        </p>
+
+        {/* Hover Line */}
+        <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#C5A15A] transition-all duration-500 group-hover:w-full" />
+      </div>
+    );
+  })}
+
+</div>
+
 
         {/* Bottom Statement */}
         <div

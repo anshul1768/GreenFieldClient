@@ -223,85 +223,163 @@ const AwardsDetail = () => {
             )}
 
             {/* Awards Grid */}
-            {!loading && !error && awards.length > 0 && (
-              <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+            
+{/* Awards Grid */}
 
-                {awards.map((award, index) => (
-                  <article
-                    key={award._id || index}
-                    data-reveal
-                    style={{
-                      transitionDelay: `${index * 150}ms`,
-                    }}
-                    className="group overflow-hidden rounded-2xl border border-white/15 bg-black/30 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#C5A15A]/60 hover:bg-black/45"
-                  >
+{!loading && !error && awards.length > 0 && (
+  <>
+    {/* Mobile Horizontal Carousel */}
+    <div className="md:hidden -mx-4 px-4">
+      <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 scrollbar-hide">
 
-                    {/* Image */}
-                    <div className="relative h-64 overflow-hidden sm:h-72">
+        {awards.map((award, index) => (
+          <article
+            key={award._id || index}
+            className="group relative min-w-[88%] snap-center overflow-hidden rounded-2xl border border-white/15 bg-black/30 backdrop-blur-md transition-all duration-500"
+          >
+            {/* Image */}
+            <div className="relative h-64 overflow-hidden">
+              <img
+                src={award.image?.url}
+                alt={award.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
 
-                      <img
-                        src={award.image?.url}
-                        alt={award.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
 
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-
-                      <div className="absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-[#C5A15A]/50 bg-black/40 text-[#C5A15A] backdrop-blur-md">
-                        <Trophy size={19} strokeWidth={1.5} />
-                      </div>
-
-                      <div className="absolute bottom-5 left-5">
-                        <span className="text-xs uppercase tracking-[0.25em] text-[#D6B875]">
-                          Recognition
-                        </span>
-                      </div>
-
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-6 sm:p-7">
-
-                      <h3 className="text-xl font-medium leading-snug text-white transition-colors duration-300 group-hover:text-[#D6B875]">
-                        {award.title}
-                      </h3>
-
-                      <div className="mt-4 flex items-start gap-2 text-sm text-[#C5A15A]">
-                        <Award
-                          size={16}
-                          className="mt-0.5 shrink-0"
-                        />
-
-                        <span>{award.ceremonyName}</span>
-                      </div>
-
-                      <div className="mt-3 flex items-center gap-2 text-sm text-white/55">
-                        <MapPin size={15} className="shrink-0" />
-                        <span>{award.location}</span>
-                      </div>
-
-                      <p className="mt-5 border-t border-white/10 pt-5 text-sm leading-7 text-white/65">
-                        {award.description}
-                      </p>
-
-                      <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5">
-                        <span className="text-xs uppercase tracking-[0.2em] text-white/40">
-                          Green Field Realty
-                        </span>
-
-                        <ArrowUpRight
-                          size={19}
-                          className="text-[#C5A15A] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                        />
-                      </div>
-
-                    </div>
-                  </article>
-                ))}
-
+              {/* Trophy Icon */}
+              <div className="absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-[#C5A15A]/50 bg-black/40 text-[#C5A15A] backdrop-blur-md">
+                <Trophy size={19} strokeWidth={1.5} />
               </div>
-            )}
+
+              <div className="absolute bottom-5 left-5">
+                <span className="text-xs uppercase tracking-[0.25em] text-[#D6B875]">
+                  Recognition
+                </span>
+              </div>
+            </div>
+
+            {/* Content */}
+            <div className="p-6">
+
+              <h3 className="text-xl font-medium leading-snug text-white">
+                {award.title}
+              </h3>
+
+              <div className="mt-4 flex items-start gap-2 text-sm text-[#C5A15A]">
+                <Award size={16} className="mt-0.5 shrink-0" />
+                <span>{award.ceremonyName}</span>
+              </div>
+
+              <div className="mt-3 flex items-center gap-2 text-sm text-white/55">
+                <MapPin size={15} className="shrink-0" />
+                <span>{award.location}</span>
+              </div>
+
+              <p className="mt-5 border-t border-white/10 pt-5 text-sm leading-7 text-white/65">
+                {award.description}
+              </p>
+
+              <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5">
+                <span className="text-xs uppercase tracking-[0.2em] text-white/40">
+                  Green Field Realty
+                </span>
+
+                <ArrowUpRight
+                  size={19}
+                  className="text-[#C5A15A]"
+                />
+              </div>
+
+            </div>
+          </article>
+        ))}
+
+      </div>
+
+      <p className="mt-2 text-center text-xs tracking-[0.25em] text-[#C5A15A]/60">
+        SWIPE TO EXPLORE →
+      </p>
+    </div>
+
+    {/* Desktop Grid */}
+    <div className="hidden gap-7 md:grid md:grid-cols-2 lg:grid-cols-3">
+
+      {awards.map((award, index) => (
+        <article
+          key={award._id || index}
+          data-reveal
+          style={{
+            transitionDelay: `${index * 150}ms`,
+          }}
+          className="group overflow-hidden rounded-2xl border border-white/15 bg-black/30 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#C5A15A]/60 hover:bg-black/45"
+        >
+
+          {/* Image */}
+          <div className="relative h-64 overflow-hidden sm:h-72">
+
+            <img
+              src={award.image?.url}
+              alt={award.title}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+
+            <div className="absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-[#C5A15A]/50 bg-black/40 text-[#C5A15A] backdrop-blur-md">
+              <Trophy size={19} strokeWidth={1.5} />
+            </div>
+
+            <div className="absolute bottom-5 left-5">
+              <span className="text-xs uppercase tracking-[0.25em] text-[#D6B875]">
+                Recognition
+              </span>
+            </div>
+
+          </div>
+
+          {/* Content */}
+          <div className="p-6 sm:p-7">
+
+            <h3 className="text-xl font-medium leading-snug text-white transition-colors duration-300 group-hover:text-[#D6B875]">
+              {award.title}
+            </h3>
+
+            <div className="mt-4 flex items-start gap-2 text-sm text-[#C5A15A]">
+              <Award size={16} className="mt-0.5 shrink-0" />
+              <span>{award.ceremonyName}</span>
+            </div>
+
+            <div className="mt-3 flex items-center gap-2 text-sm text-white/55">
+              <MapPin size={15} className="shrink-0" />
+              <span>{award.location}</span>
+            </div>
+
+            <p className="mt-5 border-t border-white/10 pt-5 text-sm leading-7 text-white/65">
+              {award.description}
+            </p>
+
+            <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5">
+              <span className="text-xs uppercase tracking-[0.2em] text-white/40">
+                Green Field Realty
+              </span>
+
+              <ArrowUpRight
+                size={19}
+                className="text-[#C5A15A] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+              />
+            </div>
+
+          </div>
+        </article>
+      ))}
+
+    </div>
+  </>
+)}
+
 
           </div>
         </section>
