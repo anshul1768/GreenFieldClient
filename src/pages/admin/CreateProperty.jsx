@@ -56,16 +56,16 @@ const CreateProperty = () => {
   const [thumbnailPreview, setThumbnailPreview] = useState("");
   const [imagePreviews, setImagePreviews] = useState([]);
 
-  const primary = "#244c3a";
+  const primary = "#C5A15A";
 
   const inputClass =
-    "w-full min-h-[46px] rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#244c3a] focus:ring-2 focus:ring-[#244c3a]/10";
+    "w-full min-h-[46px] rounded-xl border border-[#38362E] bg-[#151512] px-4 py-3 text-sm text-[#F5F0E6] outline-none transition placeholder:text-[#77746B] focus:border-[#C5A15A] focus:ring-2 focus:ring-[#C5A15A]/10";
 
   const labelClass =
-    "mb-2 block text-sm font-medium text-gray-700";
+    "mb-2 block text-sm font-medium text-[#D8D3C8]";
 
   const sectionClass =
-    "rounded-2xl border border-[#244c3a]/10 bg-white p-4 shadow-sm sm:p-6";
+    "rounded-2xl border border-[#33312A] bg-[#1C1B17] p-4 shadow-sm sm:p-6";
 
   // Basic input handler
   const handleChange = (e) => {
@@ -356,7 +356,7 @@ data.append(
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f6f3] text-[#1c2922]">
+    <div className="relative min-h-screen overflow-hidden bg-[#11110F] text-[#F5F0E6]">
 
       <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
 
@@ -365,7 +365,7 @@ data.append(
 
           <Link
             to="/admin/dashboard"
-            className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition hover:text-[#244c3a]"
+            className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-[#A6A39A] transition hover:text-[#D6B875]"
           >
             <ArrowLeft size={17} />
             Back to Dashboard
@@ -374,7 +374,7 @@ data.append(
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 
             <div>
-              <div className="mb-2 flex items-center gap-2 text-sm font-medium text-[#244c3a]">
+              <div className="mb-2 flex items-center gap-2 text-sm font-medium text-[#D6B875]">
                 <Building2 size={17} />
                 Property Management
               </div>
@@ -383,14 +383,14 @@ data.append(
                 Create Property
               </h1>
 
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm text-[#A6A39A]">
                 Add a new property to your real estate portfolio.
               </p>
             </div>
 
-            <div className="flex items-center gap-2 rounded-xl border border-[#244c3a]/10 bg-white px-4 py-3">
-              <CheckCircle2 size={18} className="text-[#244c3a]" />
-              <span className="text-sm font-medium text-gray-600">
+            <div className="flex items-center gap-2 rounded-xl border border-[#33312A] bg-[#1C1B17] px-4 py-3">
+              <CheckCircle2 size={18} className="text-[#D6B875]" />
+              <span className="text-sm font-medium text-[#C2BDB2]">
                 New Listing
               </span>
             </div>
@@ -400,7 +400,7 @@ data.append(
 
         {/* Success Message */}
         {success && (
-          <div className="mb-5 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
+          <div className="mb-5 flex items-start gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-400">
             <CheckCircle2 size={19} className="shrink-0" />
             {success}
           </div>
@@ -408,7 +408,7 @@ data.append(
 
         {/* Error Message */}
         {error && (
-          <div className="mb-5 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+          <div className="mb-5 flex items-start gap-3 rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
             <HelpCircle size={19} className="shrink-0" />
             {error}
           </div>
@@ -420,7 +420,7 @@ data.append(
           <section className={sectionClass}>
 
             <div className="mb-6 flex items-center gap-3">
-              <div className="rounded-xl bg-[#e9efe8] p-3 text-[#244c3a]">
+              <div className="rounded-xl bg-[#C5A15A]/10 p-3 text-[#D6B875]">
                 <Building2 size={21} />
               </div>
 
@@ -428,7 +428,7 @@ data.append(
                 <h2 className="font-semibold sm:text-lg">
                   Basic Information
                 </h2>
-                <p className="text-xs text-gray-500 sm:text-sm">
+                <p className="text-xs text-[#A6A39A] sm:text-sm">
                   Enter the essential property details.
                 </p>
               </div>
@@ -460,7 +460,7 @@ data.append(
                 <div className="relative">
                   <IndianRupee
                     size={17}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#77746B]"
                   />
 
                   <input
@@ -505,7 +505,7 @@ data.append(
                 <div className="relative">
                   <Ruler
                     size={17}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#77746B]"
                   />
 
                   <input
@@ -543,7 +543,7 @@ data.append(
           <section className={sectionClass}>
 
             <div className="mb-6 flex items-center gap-3">
-              <div className="rounded-xl bg-[#e9efe8] p-3 text-[#244c3a]">
+              <div className="rounded-xl bg-[#C5A15A]/10 p-3 text-[#D6B875]">
                 <MapPin size={21} />
               </div>
 
@@ -551,7 +551,7 @@ data.append(
                 <h2 className="font-semibold sm:text-lg">
                   Property Location
                 </h2>
-                <p className="text-xs text-gray-500 sm:text-sm">
+                <p className="text-xs text-[#A6A39A] sm:text-sm">
                   Where is this property located?
                 </p>
               </div>
@@ -577,7 +577,7 @@ data.append(
           <section className={sectionClass}>
 
             <div className="mb-6 flex items-center gap-3">
-              <div className="rounded-xl bg-[#e9efe8] p-3 text-[#244c3a]">
+              <div className="rounded-xl bg-[#C5A15A]/10 p-3 text-[#D6B875]">
                 <ImagePlus size={21} />
               </div>
 
@@ -585,7 +585,7 @@ data.append(
                 <h2 className="font-semibold sm:text-lg">
                   Property Images
                 </h2>
-                <p className="text-xs text-gray-500 sm:text-sm">
+                <p className="text-xs text-[#A6A39A] sm:text-sm">
                   Upload high-quality property photographs.
                 </p>
               </div>
@@ -597,7 +597,7 @@ data.append(
                 Property Thumbnail *
               </label>
 
-              <label className="flex min-h-48 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 transition hover:border-[#244c3a] hover:bg-[#f5f8f5]">
+              <label className="flex min-h-48 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-[#38362E] bg-[#151512] transition hover:border-[#244c3a] hover:bg-[#22211C]">
 
                 {thumbnailPreview ? (
                   <img
@@ -607,15 +607,15 @@ data.append(
                   />
                 ) : (
                   <>
-                    <div className="mb-3 rounded-full bg-[#e9efe8] p-4 text-[#244c3a]">
+                    <div className="mb-3 rounded-full bg-[#C5A15A]/10 p-4 text-[#D6B875]">
                       <Upload size={25} />
                     </div>
 
-                    <p className="text-sm font-semibold text-gray-700">
+                    <p className="text-sm font-semibold text-[#D8D3C8]">
                       Click to upload thumbnail
                     </p>
 
-                    <p className="mt-1 text-xs text-gray-400">
+                    <p className="mt-1 text-xs text-[#77746B]">
                       PNG, JPG or WEBP (Max 5MB)
                     </p>
                   </>
@@ -635,7 +635,7 @@ data.append(
                 <button
                   type="button"
                   onClick={() => setThumbnail(null)}
-                  className="mt-3 text-sm font-medium text-red-500"
+                  className="mt-3 text-sm font-medium text-red-400"
                 >
                   Remove Thumbnail
                 </button>
@@ -648,14 +648,14 @@ data.append(
                 Additional Property Images *
               </label>
 
-              <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-5 transition hover:border-[#244c3a]">
-                <Plus size={25} className="mb-2 text-[#244c3a]" />
+              <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#38362E] bg-[#151512] p-5 transition hover:border-[#244c3a]">
+                <Plus size={25} className="mb-2 text-[#D6B875]" />
 
-                <p className="text-sm font-medium text-gray-700">
+                <p className="text-sm font-medium text-[#D8D3C8]">
                   Add Property Images
                 </p>
 
-                <p className="mt-1 text-xs text-gray-400">
+                <p className="mt-1 text-xs text-[#77746B]">
                   Select multiple images
                 </p>
 
@@ -676,7 +676,7 @@ data.append(
     {imagePreviews.map((item, index) => (
       <div
         key={`${item.file.name}-${index}`}
-        className="overflow-hidden rounded-xl border border-[#244c3a]/15 bg-white"
+        className="overflow-hidden rounded-xl border border-[#38362E] bg-[#151512]"
       >
         <div className="relative">
           <img
@@ -688,7 +688,7 @@ data.append(
           <button
             type="button"
             onClick={() => removeImage(index)}
-            className="absolute right-2 top-2 rounded-full bg-red-500 p-2 text-white hover:bg-red-600"
+            className="absolute right-2 top-2 rounded-full bg-red-500/100 p-2 text-white hover:bg-red-400"
           >
             <X size={15} />
           </button>
@@ -722,7 +722,7 @@ data.append(
               <h2 className="font-semibold sm:text-lg">
                 Amenities
               </h2>
-              <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+              <p className="mt-1 text-xs text-[#A6A39A] sm:text-sm">
                 Add facilities available in the property.
               </p>
             </div>
@@ -744,7 +744,7 @@ data.append(
               <button
                 type="button"
                 onClick={addAmenity}
-                className="flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#244c3a] px-6 text-sm font-medium text-white transition hover:bg-[#142e23]"
+                className="flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#C5A15A] px-6 text-sm font-medium text-[#171510] transition hover:bg-[#D6B875]"
               >
                 <Plus size={17} />
                 Add
@@ -755,7 +755,7 @@ data.append(
               {formData.amenities.map((item, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-2 rounded-full border border-[#244c3a]/10 bg-[#e9efe8] px-4 py-2 text-sm text-[#244c3a]"
+                  className="flex items-center gap-2 rounded-full border border-[#244c3a]/10 bg-[#C5A15A]/10 px-4 py-2 text-sm text-[#D6B875]"
                 >
                   <CheckCircle2 size={15} />
                   {item.name}
@@ -763,7 +763,7 @@ data.append(
                   <button
                     type="button"
                     onClick={() => removeAmenity(index)}
-                    className="ml-1 text-red-500"
+                    className="ml-1 text-red-400"
                   >
                     <X size={15} />
                   </button>
@@ -771,7 +771,7 @@ data.append(
               ))}
 
               {formData.amenities.length === 0 && (
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-[#77746B]">
                   No amenities added yet.
                 </p>
               )}
@@ -786,12 +786,12 @@ data.append(
               <h2 className="font-semibold sm:text-lg">
                 Frequently Asked Questions
               </h2>
-              <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+              <p className="mt-1 text-xs text-[#A6A39A] sm:text-sm">
                 Add questions and answers about the property.
               </p>
             </div>
 
-            <div className="space-y-4 rounded-xl bg-gray-50 p-4">
+            <div className="space-y-4 rounded-xl bg-[#151512] p-4">
 
               <div>
                 <label className={labelClass}>
@@ -833,7 +833,7 @@ data.append(
               <button
                 type="button"
                 onClick={addFaq}
-                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#244c3a] px-5 text-sm font-medium text-white"
+                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#C5A15A] px-5 text-sm font-semibold text-[#171510]"
               >
                 <Plus size={16} />
                 Add FAQ
@@ -845,14 +845,14 @@ data.append(
               {formData.faqs.map((item, index) => (
                 <div
                   key={index}
-                  className="flex items-start justify-between gap-3 rounded-xl border border-gray-100 p-4"
+                  className="flex items-start justify-between gap-3 rounded-xl border border-[#33312A] p-4"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-gray-800">
+                    <p className="text-sm font-semibold text-[#F5F0E6]">
                       {item.question}
                     </p>
 
-                    <p className="mt-2 break-words text-sm text-gray-500">
+                    <p className="mt-2 break-words text-sm text-[#A6A39A]">
                       {item.answer}
                     </p>
                   </div>
@@ -860,7 +860,7 @@ data.append(
                   <button
                     type="button"
                     onClick={() => removeFaq(index)}
-                    className="shrink-0 rounded-lg p-2 text-red-500 hover:bg-red-50"
+                    className="shrink-0 rounded-lg p-2 text-red-400 hover:bg-red-500/100/10"
                   >
                     <Trash2 size={17} />
                   </button>
@@ -877,7 +877,7 @@ data.append(
               <h2 className="font-semibold sm:text-lg">
                 Connectivity
               </h2>
-              <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+              <p className="mt-1 text-xs text-[#A6A39A] sm:text-sm">
                 Add nearby transportation facilities.
               </p>
             </div>
@@ -902,7 +902,7 @@ data.append(
               <button
                 type="button"
                 onClick={addConnectivity}
-                className="flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#244c3a] px-6 text-sm font-medium text-white"
+                className="flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#C5A15A] px-6 text-sm font-semibold text-[#171510]"
               >
                 <Plus size={17} />
                 Add
@@ -923,10 +923,10 @@ data.append(
                 return (
                   <div
                     key={index}
-                    className="flex items-center justify-between rounded-xl border border-gray-100 p-4"
+                    className="flex items-center justify-between rounded-xl border border-[#33312A] p-4"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="rounded-lg bg-[#e9efe8] p-2 text-[#244c3a]">
+                      <div className="rounded-lg bg-[#C5A15A]/10 p-2 text-[#D6B875]">
                         <Icon size={19} />
                       </div>
 
@@ -938,7 +938,7 @@ data.append(
                     <button
                       type="button"
                       onClick={() => removeConnectivity(index)}
-                      className="rounded-lg p-2 text-red-500 hover:bg-red-50"
+                      className="rounded-lg p-2 text-red-400 hover:bg-red-500/100/10"
                     >
                       <Trash2 size={17} />
                     </button>
@@ -947,7 +947,7 @@ data.append(
               })}
 
               {formData.connectivity.length === 0 && (
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-[#77746B]">
                   No connectivity information added.
                 </p>
               )}
@@ -957,11 +957,11 @@ data.append(
           </section>
 
           {/* Submit Actions */}
-          <div className="flex flex-col-reverse gap-3 border-t border-[#244c3a]/10 pt-5 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-3 border-t border-[#33312A] pt-5 sm:flex-row sm:justify-end">
 
             <Link
               to="/admin/dashboard"
-              className="flex min-h-[48px] items-center justify-center rounded-xl border border-gray-300 bg-white px-7 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
+              className="flex min-h-[48px] items-center justify-center rounded-xl border border-[#38362E] bg-[#1C1B17] px-7 text-sm font-medium text-[#C2BDB2] transition hover:bg-[#151512]"
             >
               Cancel
             </Link>
@@ -969,7 +969,7 @@ data.append(
             <button
               type="submit"
               disabled={loading}
-              className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#244c3a] px-8 text-sm font-semibold text-white shadow-sm transition hover:bg-[#142e23] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#C5A15A] px-8 text-sm font-semibold text-[#171510] shadow-sm transition hover:bg-[#D6B875] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -989,7 +989,7 @@ data.append(
         </form>
 
         {/* Footer */}
-        <footer className="mt-10 border-t border-[#244c3a]/10 py-6 text-center text-xs text-gray-400">
+        <footer className="mt-10 border-t border-[#33312A] py-6 text-center text-xs text-[#77746B]">
           © {new Date().getFullYear()} Green Field Real Estate. All rights reserved.
         </footer>
 

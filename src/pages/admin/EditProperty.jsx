@@ -319,24 +319,24 @@ const EditProperty = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f5f6f3]">
-        <RefreshCw className="animate-spin text-[#244c3a]" size={30} />
+      <div className="flex min-h-screen items-center justify-center bg-[#11110F]">
+        <RefreshCw className="animate-spin text-[#C5A15A]" size={30} />
       </div>
     );
   }
 
   if (error && !form.propertyName) {
     return (
-      <div className="min-h-screen bg-[#f5f6f3] p-6">
+      <div className="min-h-screen bg-[#11110F] p-6">
         <button
           onClick={() => navigate("/admin/properties")}
-          className="mb-5 flex items-center gap-2 text-sm font-medium text-[#244c3a]"
+          className="mb-5 flex items-center gap-2 text-sm font-medium text-[#C5A15A]"
         >
           <ArrowLeft size={18} />
           Back to Properties
         </button>
 
-        <div className="rounded-xl border border-red-200 bg-red-50 p-5 text-red-600">
+        <div className="rounded-xl border border-red-900/60 bg-red-950/30 p-5 text-red-400">
           {error}
         </div>
       </div>
@@ -344,14 +344,14 @@ const EditProperty = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f6f3] p-4 text-[#1c2922] sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-[#11110F] p-4 text-[#F5F0E6] sm:p-6 lg:p-8">
 
       {/* Header */}
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <button
             onClick={() => navigate("/admin/properties")}
-            className="mb-3 flex items-center gap-2 text-sm font-medium text-[#244c3a] hover:underline"
+            className="mb-3 flex items-center gap-2 text-sm font-medium text-[#C5A15A] hover:underline"
           >
             <ArrowLeft size={17} />
             Back to Properties
@@ -361,7 +361,7 @@ const EditProperty = () => {
             Edit Property
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-[#A6A39A]">
             View and update your property information.
           </p>
         </div>
@@ -369,13 +369,13 @@ const EditProperty = () => {
 
       {/* Alerts */}
       {error && (
-        <div className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+        <div className="mb-5 rounded-xl border border-red-900/60 bg-red-950/30 p-4 text-sm text-red-400">
           {error}
         </div>
       )}
 
       {success && (
-        <div className="mb-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
+        <div className="mb-5 rounded-xl border border-emerald-900/60 bg-emerald-950/30 p-4 text-sm text-emerald-400">
           {success}
         </div>
       )}
@@ -383,15 +383,15 @@ const EditProperty = () => {
       <form onSubmit={handleSubmit} className="space-y-6">
 
         {/* Basic Information */}
-        <section className="rounded-2xl border border-[#244c3a]/10 bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#3A3529] bg-[#1C1B17] p-5 sm:p-6">
           <div className="mb-6 flex items-center gap-3">
-            <div className="rounded-xl bg-[#e9efe8] p-3 text-[#244c3a]">
+            <div className="rounded-xl bg-[#2A261D] p-3 text-[#C5A15A]">
               <Building2 size={21} />
             </div>
 
             <div>
               <h2 className="font-semibold">Basic Information</h2>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-[#A6A39A]">
                 General property details
               </p>
             </div>
@@ -409,7 +409,7 @@ const EditProperty = () => {
                 onChange={handleChange}
                 required
                 placeholder="Enter property name"
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#244c3a]"
+                className="w-full rounded-xl border border-[#3A3529] bg-[#151512] px-4 py-3 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
               />
             </div>
 
@@ -417,15 +417,15 @@ const EditProperty = () => {
               <label className="mb-2 block text-sm font-medium">
                 Property Location *
               </label>
-              <div className="flex items-center rounded-xl border border-gray-200 px-3 focus-within:border-[#244c3a]">
-                <MapPin size={17} className="text-gray-400" />
+              <div className="flex items-center rounded-xl border border-[#3A3529] px-3 focus-within:border-[#C5A15A]">
+                <MapPin size={17} className="text-[#8F8A7F]" />
                 <input
                   name="propertyLocation"
                   value={form.propertyLocation}
                   onChange={handleChange}
                   required
                   placeholder="Enter location"
-                  className="w-full px-3 py-3 text-sm outline-none"
+                  className="w-full bg-transparent px-3 py-3 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267]"
                 />
               </div>
             </div>
@@ -439,7 +439,7 @@ const EditProperty = () => {
                 value={form.propertySize}
                 onChange={handleChange}
                 placeholder="e.g. 2000 Sq. Ft."
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#244c3a]"
+                className="w-full rounded-xl border border-[#3A3529] bg-[#151512] px-4 py-3 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
               />
             </div>
 
@@ -447,8 +447,8 @@ const EditProperty = () => {
               <label className="mb-2 block text-sm font-medium">
                 Property Price
               </label>
-              <div className="flex items-center rounded-xl border border-gray-200 px-3 focus-within:border-[#244c3a]">
-                <IndianRupee size={17} className="text-gray-400" />
+              <div className="flex items-center rounded-xl border border-[#3A3529] px-3 focus-within:border-[#C5A15A]">
+                <IndianRupee size={17} className="text-[#8F8A7F]" />
                 <input
                   type="number"
                   min="0"
@@ -456,7 +456,7 @@ const EditProperty = () => {
                   value={form.propertyPrice}
                   onChange={handleChange}
                   placeholder="Enter price"
-                  className="w-full px-3 py-3 text-sm outline-none"
+                  className="w-full bg-transparent px-3 py-3 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267]"
                 />
               </div>
             </div>
@@ -469,7 +469,7 @@ const EditProperty = () => {
                 name="propertyType"
                 value={form.propertyType}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#244c3a]"
+                className="w-full rounded-xl border border-[#3A3529] bg-[#151512] px-4 py-3 text-sm text-[#F5F0E6] outline-none focus:border-[#C5A15A]"
               >
                 <option value="Apartment">Apartment</option>
                 <option value="Villa">Villa</option>
@@ -487,7 +487,7 @@ const EditProperty = () => {
                 name="status"
                 value={form.status}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#244c3a]"
+                className="w-full rounded-xl border border-[#3A3529] bg-[#151512] px-4 py-3 text-sm text-[#F5F0E6] outline-none focus:border-[#C5A15A]"
               >
                 <option value="Available">Available</option>
                 <option value="Not available">Not available</option>
@@ -498,15 +498,15 @@ const EditProperty = () => {
         </section>
 
         {/* Property Images */}
-        <section className="rounded-2xl border border-[#244c3a]/10 bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#3A3529] bg-[#1C1B17] p-5 sm:p-6">
           <div className="mb-6 flex items-center gap-3">
-            <div className="rounded-xl bg-[#e9efe8] p-3 text-[#244c3a]">
+            <div className="rounded-xl bg-[#2A261D] p-3 text-[#C5A15A]">
               <Images size={21} />
             </div>
 
             <div>
               <h2 className="font-semibold">Property Images</h2>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-[#A6A39A]">
                 Manage thumbnail and gallery images
               </p>
             </div>
@@ -524,12 +524,12 @@ const EditProperty = () => {
                   <img
                     src={URL.createObjectURL(thumbnail)}
                     alt="New thumbnail"
-                    className="h-36 w-48 rounded-xl border object-cover"
+                    className="h-36 w-48 rounded-xl border border-[#3A3529] object-cover"
                   />
                   <button
                     type="button"
                     onClick={() => setThumbnail(null)}
-                    className="absolute -right-2 -top-2 rounded-full bg-red-500 p-1 text-white"
+                    className="absolute -right-2 -top-2 rounded-full bg-red-950/300 p-1 text-[#11110F]"
                   >
                     <X size={15} />
                   </button>
@@ -539,7 +539,7 @@ const EditProperty = () => {
                   <img
                     src={existingThumbnail.url}
                     alt="Current thumbnail"
-                    className="h-36 w-48 rounded-xl border object-cover"
+                    className="h-36 w-48 rounded-xl border border-[#3A3529] object-cover"
                   />
                   <button
                     type="button"
@@ -547,16 +547,16 @@ const EditProperty = () => {
                       setRemoveThumbnail(true);
                       setExistingThumbnail(null);
                     }}
-                    className="absolute -right-2 -top-2 rounded-full bg-red-500 p-1 text-white"
+                    className="absolute -right-2 -top-2 rounded-full bg-red-950/300 p-1 text-[#11110F]"
                   >
                     <X size={15} />
                   </button>
-                  <p className="mt-2 text-xs text-gray-500">
+                  <p className="mt-2 text-xs text-[#A6A39A]">
                     Current thumbnail
                   </p>
                 </div>
               ) : (
-                <label className="flex h-36 w-48 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 text-gray-400 hover:border-[#244c3a] hover:text-[#244c3a]">
+                <label className="flex h-36 w-48 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#4A4538] text-[#8F8A7F] hover:border-[#C5A15A] hover:text-[#D6B875]">
                   <ImagePlus size={28} />
                   <span className="mt-2 text-sm">Upload Thumbnail</span>
                   <input
@@ -569,7 +569,7 @@ const EditProperty = () => {
               )}
 
               {thumbnail && (
-                <label className="flex h-36 w-48 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 text-gray-400 hover:border-[#244c3a] hover:text-[#244c3a]">
+                <label className="flex h-36 w-48 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#4A4538] text-[#8F8A7F] hover:border-[#C5A15A] hover:text-[#D6B875]">
                   <ImagePlus size={28} />
                   <span className="mt-2 text-sm">Change Thumbnail</span>
                   <input
@@ -582,7 +582,7 @@ const EditProperty = () => {
               )}
 
               {existingThumbnail && removeThumbnail && !thumbnail && (
-                <label className="flex h-36 w-48 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 text-gray-400 hover:border-[#244c3a] hover:text-[#244c3a]">
+                <label className="flex h-36 w-48 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#4A4538] text-[#8F8A7F] hover:border-[#C5A15A] hover:text-[#D6B875]">
                   <ImagePlus size={28} />
                   <span className="mt-2 text-sm">Upload Thumbnail</span>
                   <input
@@ -603,7 +603,7 @@ const EditProperty = () => {
                 Gallery Images
               </label>
 
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-[#A6A39A]">
                 {existingImages.length + newImages.length}/9 images
               </span>
             </div>
@@ -615,18 +615,18 @@ const EditProperty = () => {
                   <img
                     src={image.url}
                     alt={`Property ${index + 1}`}
-                    className="h-32 w-full rounded-xl border object-cover"
+                    className="h-32 w-full rounded-xl border border-[#3A3529] object-cover"
                   />
 
                   <button
                     type="button"
                     onClick={() => removeExistingImage(index)}
-                    className="absolute right-2 top-2 rounded-full bg-red-500 p-1.5 text-white"
+                    className="absolute right-2 top-2 rounded-full bg-red-950/300 p-1.5 text-[#11110F]"
                   >
                     <X size={14} />
                   </button>
 
-                  <p className="mt-1 text-xs text-gray-400">Existing image</p>
+                  <p className="mt-1 text-xs text-[#8F8A7F]">Existing image</p>
                 </div>
               ))}
 
@@ -635,23 +635,23 @@ const EditProperty = () => {
                   <img
                     src={URL.createObjectURL(image)}
                     alt={`New property ${index + 1}`}
-                    className="h-32 w-full rounded-xl border object-cover"
+                    className="h-32 w-full rounded-xl border border-[#3A3529] object-cover"
                   />
 
                   <button
                     type="button"
                     onClick={() => removeNewImage(index)}
-                    className="absolute right-2 top-2 rounded-full bg-red-500 p-1.5 text-white"
+                    className="absolute right-2 top-2 rounded-full bg-red-950/300 p-1.5 text-[#11110F]"
                   >
                     <X size={14} />
                   </button>
 
-                  <p className="mt-1 text-xs text-gray-400">New image</p>
+                  <p className="mt-1 text-xs text-[#8F8A7F]">New image</p>
                 </div>
               ))}
 
               {existingImages.length + newImages.length < 9 && (
-                <label className="flex h-32 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 text-gray-400 hover:border-[#244c3a] hover:text-[#244c3a]">
+                <label className="flex h-32 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#4A4538] text-[#8F8A7F] hover:border-[#C5A15A] hover:text-[#D6B875]">
                   <ImagePlus size={26} />
                   <span className="mt-2 text-xs">Add Images</span>
                   <input
@@ -669,11 +669,11 @@ const EditProperty = () => {
         </section>
 
         {/* Amenities */}
-        <section className="rounded-2xl border border-[#244c3a]/10 bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#3A3529] bg-[#1C1B17] p-5 sm:p-6">
           <div className="mb-5 flex items-center justify-between">
             <div>
               <h2 className="font-semibold">Amenities</h2>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-[#A6A39A]">
                 Manage property facilities
               </p>
             </div>
@@ -681,7 +681,7 @@ const EditProperty = () => {
             <button
               type="button"
               onClick={addAmenity}
-              className="flex items-center gap-2 rounded-lg bg-[#e9efe8] px-3 py-2 text-sm font-medium text-[#244c3a]"
+              className="flex items-center gap-2 rounded-lg bg-[#2A261D] px-3 py-2 text-sm font-medium text-[#C5A15A]"
             >
               <Plus size={16} />
               Add Amenity
@@ -692,7 +692,7 @@ const EditProperty = () => {
             {amenities.map((amenity, index) => (
               <div
                 key={index}
-                className="grid grid-cols-1 gap-3 rounded-xl border border-gray-100 p-3 sm:grid-cols-[1fr_1fr_auto]"
+                className="grid grid-cols-1 gap-3 rounded-xl border border-[#33312A] p-3 sm:grid-cols-[1fr_1fr_auto]"
               >
                 <input
                   value={amenity.name}
@@ -700,7 +700,7 @@ const EditProperty = () => {
                     updateAmenity(index, "name", e.target.value)
                   }
                   placeholder="Amenity name"
-                  className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-[#244c3a]"
+                  className="rounded-lg border border-[#3A3529] bg-[#151512] px-3 py-2 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
                 />
 
                 <input
@@ -709,13 +709,13 @@ const EditProperty = () => {
                     updateAmenity(index, "icon", e.target.value)
                   }
                   placeholder="Icon name / URL"
-                  className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-[#244c3a]"
+                  className="rounded-lg border border-[#3A3529] bg-[#151512] px-3 py-2 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
                 />
 
                 <button
                   type="button"
                   onClick={() => removeAmenity(index)}
-                  className="flex items-center justify-center rounded-lg p-2 text-red-500 hover:bg-red-50"
+                  className="flex items-center justify-center rounded-lg p-2 text-red-400 hover:bg-red-950/30"
                 >
                   <Trash2 size={17} />
                 </button>
@@ -723,7 +723,7 @@ const EditProperty = () => {
             ))}
 
             {amenities.length === 0 && (
-              <p className="py-5 text-center text-sm text-gray-400">
+              <p className="py-5 text-center text-sm text-[#8F8A7F]">
                 No amenities added yet.
               </p>
             )}
@@ -731,15 +731,15 @@ const EditProperty = () => {
         </section>
 
         {/* FAQs */}
-        <section className="rounded-2xl border border-[#244c3a]/10 bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#3A3529] bg-[#1C1B17] p-5 sm:p-6">
           <div className="mb-5 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-[#e9efe8] p-3 text-[#244c3a]">
+              <div className="rounded-xl bg-[#2A261D] p-3 text-[#C5A15A]">
                 <HelpCircle size={21} />
               </div>
               <div>
                 <h2 className="font-semibold">Frequently Asked Questions</h2>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-[#A6A39A]">
                   Manage property FAQs
                 </p>
               </div>
@@ -748,7 +748,7 @@ const EditProperty = () => {
             <button
               type="button"
               onClick={addFaq}
-              className="flex items-center gap-2 rounded-lg bg-[#e9efe8] px-3 py-2 text-sm font-medium text-[#244c3a]"
+              className="flex items-center gap-2 rounded-lg bg-[#2A261D] px-3 py-2 text-sm font-medium text-[#C5A15A]"
             >
               <Plus size={16} />
               Add FAQ
@@ -759,17 +759,17 @@ const EditProperty = () => {
             {faqs.map((faq, index) => (
               <div
                 key={index}
-                className="rounded-xl border border-gray-100 p-4"
+                className="rounded-xl border border-[#33312A] p-4"
               >
                 <div className="mb-3 flex items-center justify-between">
-                  <p className="text-sm font-medium text-gray-600">
+                  <p className="text-sm font-medium text-[#C4BFB2]">
                     FAQ {index + 1}
                   </p>
 
                   <button
                     type="button"
                     onClick={() => removeFaq(index)}
-                    className="rounded-lg p-2 text-red-500 hover:bg-red-50"
+                    className="rounded-lg p-2 text-red-400 hover:bg-red-950/30"
                   >
                     <Trash2 size={17} />
                   </button>
@@ -781,7 +781,7 @@ const EditProperty = () => {
                     updateFaq(index, "question", e.target.value)
                   }
                   placeholder="Enter question"
-                  className="mb-3 w-full rounded-lg border border-gray-200 px-3 py-3 text-sm outline-none focus:border-[#244c3a]"
+                  className="mb-3 w-full rounded-lg border border-[#3A3529] bg-[#151512] px-3 py-3 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
                 />
 
                 <textarea
@@ -791,13 +791,13 @@ const EditProperty = () => {
                   }
                   placeholder="Enter answer"
                   rows={3}
-                  className="w-full rounded-lg border border-gray-200 px-3 py-3 text-sm outline-none focus:border-[#244c3a]"
+                  className="w-full rounded-lg border border-[#3A3529] bg-[#151512] px-3 py-3 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
                 />
               </div>
             ))}
 
             {faqs.length === 0 && (
-              <p className="py-5 text-center text-sm text-gray-400">
+              <p className="py-5 text-center text-sm text-[#8F8A7F]">
                 No FAQs added yet.
               </p>
             )}
@@ -805,15 +805,15 @@ const EditProperty = () => {
         </section>
 
         {/* Connectivity */}
-        <section className="rounded-2xl border border-[#244c3a]/10 bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#3A3529] bg-[#1C1B17] p-5 sm:p-6">
           <div className="mb-5 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-[#e9efe8] p-3 text-[#244c3a]">
+              <div className="rounded-xl bg-[#2A261D] p-3 text-[#C5A15A]">
                 <Wifi size={21} />
               </div>
               <div>
                 <h2 className="font-semibold">Connectivity</h2>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-[#A6A39A]">
                   Nearby transport facilities
                 </p>
               </div>
@@ -822,7 +822,7 @@ const EditProperty = () => {
             <button
               type="button"
               onClick={addConnectivity}
-              className="flex items-center gap-2 rounded-lg bg-[#e9efe8] px-3 py-2 text-sm font-medium text-[#244c3a]"
+              className="flex items-center gap-2 rounded-lg bg-[#2A261D] px-3 py-2 text-sm font-medium text-[#C5A15A]"
             >
               <Plus size={16} />
               Add
@@ -833,14 +833,14 @@ const EditProperty = () => {
             {connectivity.map((item, index) => (
               <div
                 key={index}
-                className="grid grid-cols-1 gap-3 rounded-xl border border-gray-100 p-3 sm:grid-cols-[1fr_1fr_auto]"
+                className="grid grid-cols-1 gap-3 rounded-xl border border-[#33312A] p-3 sm:grid-cols-[1fr_1fr_auto]"
               >
                 <select
                   value={item.way}
                   onChange={(e) =>
                     updateConnectivity(index, "way", e.target.value)
                   }
-                  className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm outline-none focus:border-[#244c3a]"
+                  className="rounded-lg border border-[#3A3529] bg-[#151512] px-3 py-2 text-sm text-[#F5F0E6] outline-none focus:border-[#C5A15A]"
                 >
                   <option value="railway">Railway</option>
                   <option value="airport">Airport</option>
@@ -853,13 +853,13 @@ const EditProperty = () => {
                     updateConnectivity(index, "symbol", e.target.value)
                   }
                   placeholder="Symbol / icon"
-                  className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-[#244c3a]"
+                  className="rounded-lg border border-[#3A3529] bg-[#151512] px-3 py-2 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
                 />
 
                 <button
                   type="button"
                   onClick={() => removeConnectivity(index)}
-                  className="flex items-center justify-center rounded-lg p-2 text-red-500 hover:bg-red-50"
+                  className="flex items-center justify-center rounded-lg p-2 text-red-400 hover:bg-red-950/30"
                 >
                   <Trash2 size={17} />
                 </button>
@@ -867,7 +867,7 @@ const EditProperty = () => {
             ))}
 
             {connectivity.length === 0 && (
-              <p className="py-5 text-center text-sm text-gray-400">
+              <p className="py-5 text-center text-sm text-[#8F8A7F]">
                 No connectivity details added yet.
               </p>
             )}
@@ -879,7 +879,7 @@ const EditProperty = () => {
           <button
             type="button"
             onClick={() => navigate("/admin/properties")}
-            className="rounded-xl border border-gray-200 bg-white px-6 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50"
+            className="rounded-xl border border-[#3A3529] bg-[#1C1B17] px-6 py-3 text-sm font-medium text-[#C4BFB2] hover:bg-[#29271F]"
           >
             Cancel
           </button>
@@ -887,7 +887,7 @@ const EditProperty = () => {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#244c3a] px-7 py-3 text-sm font-medium text-white hover:bg-[#193729] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C5A15A] px-7 py-3 text-sm font-medium text-[#11110F] hover:bg-[#D6B875] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {saving ? (
               <RefreshCw size={17} className="animate-spin" />

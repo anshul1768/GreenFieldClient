@@ -15,6 +15,8 @@ import Properties from "./pages/admin/Properties.jsx";
 import EditProperty from "./pages/admin/EditProperty.jsx";
 import ScrollRevealProvider from "./components/ScrollRevealProvider.jsx";
 import AwardsDetail from "./pages/project/AwardsDetail.jsx";
+import AboutPage from "./components/about/AboutPage.jsx";
+import ContactSection from "./components/contact/ContactSection.jsx";
 const App = () => {
   return (
     <BrowserRouter>
@@ -28,6 +30,8 @@ const App = () => {
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/register" element={<AdminRegister />} />
           <Route path="/awardsdetail" element={<AwardsDetail/>}/>
+          <Route path="/about" element={<AboutPage/>}/>
+          <Route path="/contact" element={<ContactSection/>}/>
         </Route>
 
         {/* Admin Panel */}

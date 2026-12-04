@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -15,14 +14,13 @@ import {
   IndianRupee,
   Eye,
   Pencil,
-  Trash2,
 } from "lucide-react";
 
 import api from "../../utils/axios";
 
 const statusStyles = {
-  Available: "bg-green-50 text-green-700 border-green-200",
-  "Not available": "bg-red-50 text-red-700 border-red-200",
+  Available: "bg-emerald-950/40 text-emerald-400 border-emerald-900/60",
+  "Not available": "bg-red-950/40 text-red-400 border-red-900/60",
 };
 
 const formatPrice = (price) => {
@@ -114,25 +112,25 @@ const Properties = () => {
       title: "Total Properties",
       value: stats.total,
       icon: Building2,
-      color: "bg-[#e9efe8] text-[#244c3a]",
+      color: "bg-[#2A261D] text-[#C5A15A]",
     },
     {
       title: "Available",
       value: stats.available,
       icon: CheckCircle2,
-      color: "bg-green-50 text-green-600",
+      color: "bg-emerald-950/40 text-emerald-400",
     },
     {
       title: "Not Available",
       value: stats.unavailable,
       icon: XCircle,
-      color: "bg-red-50 text-red-600",
+      color: "bg-red-950/40 text-red-400",
     },
     {
       title: "Property Types",
       value: stats.types,
       icon: Home,
-      color: "bg-blue-50 text-blue-600",
+      color: "bg-[#25251F] text-[#B7B09F]",
     },
   ];
 
@@ -145,7 +143,7 @@ const Properties = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f6f3] p-4 text-[#1c2922] sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-[#11110F] p-4 text-[#F5F0E6] sm:p-6 lg:p-8">
 
       {/* Page Header */}
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -154,7 +152,7 @@ const Properties = () => {
             Properties Management
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-[#A6A39A]">
             Manage all your real estate properties in one place.
           </p>
         </div>
@@ -163,7 +161,7 @@ const Properties = () => {
           <button
             onClick={fetchProperties}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#244c3a]/20 bg-white px-5 py-3 text-sm font-medium text-[#244c3a] hover:bg-[#e9efe8] disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#3A3529] bg-[#1C1B17] px-5 py-3 text-sm font-medium text-[#C5A15A] transition hover:bg-[#29271F] disabled:opacity-60"
           >
             <RefreshCw
               size={17}
@@ -174,7 +172,7 @@ const Properties = () => {
 
           <button
             onClick={() => navigate("/admin/create-property")}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#244c3a] px-5 py-3 text-sm font-medium text-white hover:bg-[#193729]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C5A15A] px-5 py-3 text-sm font-semibold text-[#11110F] transition hover:bg-[#D6B875]"
           >
             <Plus size={18} />
             Add New Property
@@ -190,15 +188,15 @@ const Properties = () => {
           return (
             <div
               key={stat.title}
-              className="rounded-2xl border border-[#244c3a]/10 bg-white p-5"
+              className="rounded-2xl border border-[#3A3529] bg-[#1C1B17] p-5"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-[#A6A39A]">
                     {stat.title}
                   </p>
 
-                  <h2 className="mt-2 text-3xl font-semibold">
+                  <h2 className="mt-2 text-3xl font-semibold text-[#F5F0E6]">
                     {loading ? "—" : stat.value}
                   </h2>
                 </div>
@@ -214,22 +212,22 @@ const Properties = () => {
 
       {/* Error */}
       {error && (
-        <div className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+        <div className="mb-5 rounded-xl border border-red-900/60 bg-red-950/30 p-4 text-sm text-red-400">
           {error}
         </div>
       )}
 
       {/* Properties Table */}
-      <div className="overflow-hidden rounded-2xl border border-[#244c3a]/10 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-[#3A3529] bg-[#1C1B17]">
 
         {/* Table Header */}
-        <div className="border-b border-gray-100 p-5 sm:p-6">
+        <div className="border-b border-[#33312A] p-5 sm:p-6">
           <div className="mb-5">
-            <h2 className="text-lg font-semibold">
+            <h2 className="text-lg font-semibold text-[#F5F0E6]">
               All Properties
             </h2>
 
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-[#A6A39A]">
               {filteredProperties.length} properties found
             </p>
           </div>
@@ -237,46 +235,46 @@ const Properties = () => {
           {/* Search and Filters */}
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
 
-            <div className="flex items-center gap-2 rounded-xl border border-gray-200 px-3 py-3">
-              <Search size={18} className="text-gray-400" />
+            <div className="flex items-center gap-2 rounded-xl border border-[#3A3529] bg-[#151512] px-3 py-3 focus-within:border-[#C5A15A]">
+              <Search size={18} className="text-[#8F8A7F]" />
 
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search property or location..."
-                className="w-full text-sm outline-none"
+                className="w-full bg-transparent text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267]"
               />
             </div>
 
-            <div className="flex items-center gap-2 rounded-xl border border-gray-200 px-3 py-3">
-              <Filter size={17} className="text-gray-400" />
+            <div className="flex items-center gap-2 rounded-xl border border-[#3A3529] bg-[#151512] px-3 py-3 focus-within:border-[#C5A15A]">
+              <Filter size={17} className="text-[#8F8A7F]" />
 
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
-                className="w-full bg-transparent text-sm outline-none"
+                className="w-full bg-transparent text-sm text-[#F5F0E6] outline-none"
               >
-                <option value="all">All Property Types</option>
-                <option value="Apartment">Apartment</option>
-                <option value="Villa">Villa</option>
-                <option value="House">House</option>
-                <option value="Plot">Plot</option>
-                <option value="Commercial">Commercial</option>
+                <option className="bg-[#151512]" value="all">All Property Types</option>
+                <option className="bg-[#151512]" value="Apartment">Apartment</option>
+                <option className="bg-[#151512]" value="Villa">Villa</option>
+                <option className="bg-[#151512]" value="House">House</option>
+                <option className="bg-[#151512]" value="Plot">Plot</option>
+                <option className="bg-[#151512]" value="Commercial">Commercial</option>
               </select>
             </div>
 
-            <div className="flex items-center gap-2 rounded-xl border border-gray-200 px-3 py-3">
-              <Building2 size={17} className="text-gray-400" />
+            <div className="flex items-center gap-2 rounded-xl border border-[#3A3529] bg-[#151512] px-3 py-3 focus-within:border-[#C5A15A]">
+              <Building2 size={17} className="text-[#8F8A7F]" />
 
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full bg-transparent text-sm outline-none"
+                className="w-full bg-transparent text-sm text-[#F5F0E6] outline-none"
               >
-                <option value="all">All Status</option>
-                <option value="Available">Available</option>
-                <option value="Not available">Not Available</option>
+                <option className="bg-[#151512]" value="all">All Status</option>
+                <option className="bg-[#151512]" value="Available">Available</option>
+                <option className="bg-[#151512]" value="Not available">Not Available</option>
               </select>
             </div>
 
@@ -288,7 +286,7 @@ const Properties = () => {
           <table className="w-full min-w-[1050px] text-left">
 
             <thead>
-              <tr className="border-b border-gray-100 bg-gray-50/70">
+              <tr className="border-b border-[#33312A] bg-[#22211C]">
                 {[
                   "Property",
                   "Location",
@@ -300,7 +298,7 @@ const Properties = () => {
                 ].map((heading) => (
                   <th
                     key={heading}
-                    className="px-5 py-4 text-xs font-semibold uppercase tracking-wide text-gray-500"
+                    className="px-5 py-4 text-xs font-semibold uppercase tracking-wide text-[#A6A39A]"
                   >
                     {heading}
                   </th>
@@ -311,7 +309,7 @@ const Properties = () => {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="7" className="py-16 text-center text-gray-500">
+                  <td colSpan="7" className="py-16 text-center text-[#A6A39A]">
                     Loading properties...
                   </td>
                 </tr>
@@ -320,14 +318,14 @@ const Properties = () => {
                   <td colSpan="7" className="py-16 text-center">
                     <Building2
                       size={34}
-                      className="mx-auto text-gray-300"
+                      className="mx-auto text-[#625D52]"
                     />
 
-                    <p className="mt-3 font-medium text-gray-600">
+                    <p className="mt-3 font-medium text-[#D8D1C3]">
                       No properties found
                     </p>
 
-                    <p className="mt-1 text-sm text-gray-400">
+                    <p className="mt-1 text-sm text-[#8F8A7F]">
                       Try changing your search or filters.
                     </p>
                   </td>
@@ -336,7 +334,7 @@ const Properties = () => {
                 filteredProperties.map((property) => (
                   <tr
                     key={property._id}
-                    className="border-b border-gray-100 hover:bg-gray-50/70"
+                    className="border-b border-[#33312A] transition hover:bg-[#24231D]"
                   >
                     {/* Property */}
                     <td className="px-5 py-4">
@@ -344,18 +342,18 @@ const Properties = () => {
                         <img
                           src={property.propertyThumbnail?.url}
                           alt={property.propertyName}
-                          className="h-14 w-16 rounded-lg border border-gray-100 object-cover"
+                          className="h-14 w-16 rounded-lg border border-[#3A3529] object-cover"
                         />
 
                         <div>
                           <button
                             onClick={() => openProperty(property._id)}
-                            className="text-left text-sm font-medium text-gray-800 hover:text-[#244c3a] hover:underline"
+                            className="text-left text-sm font-medium text-[#F5F0E6] transition hover:text-[#D6B875] hover:underline"
                           >
                             {property.propertyName}
                           </button>
 
-                          <p className="mt-1 text-xs text-gray-400">
+                          <p className="mt-1 text-xs text-[#8F8A7F]">
                             ID: {property._id?.slice(-8)}
                           </p>
                         </div>
@@ -364,27 +362,27 @@ const Properties = () => {
 
                     {/* Location */}
                     <td className="px-5 py-4">
-                      <div className="flex items-center gap-2 text-sm text-gray-700">
-                        <MapPin size={15} className="shrink-0 text-gray-400" />
+                      <div className="flex items-center gap-2 text-sm text-[#C4BFB2]">
+                        <MapPin size={15} className="shrink-0 text-[#8F8A7F]" />
                         {property.propertyLocation || "N/A"}
                       </div>
                     </td>
 
                     {/* Type */}
                     <td className="px-5 py-4">
-                      <span className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
+                      <span className="rounded-lg border border-[#3A3529] bg-[#25241E] px-2.5 py-1 text-xs font-medium text-[#C4BFB2]">
                         {property.propertyType || "N/A"}
                       </span>
                     </td>
 
                     {/* Size */}
-                    <td className="px-5 py-4 text-sm text-gray-700">
+                    <td className="px-5 py-4 text-sm text-[#C4BFB2]">
                       {property.propertySize || "N/A"}
                     </td>
 
                     {/* Price */}
                     <td className="px-5 py-4">
-                      <div className="flex items-center gap-1 text-sm font-medium text-gray-700">
+                      <div className="flex items-center gap-1 text-sm font-medium text-[#D6B875]">
                         <IndianRupee size={14} />
                         {property.propertyPrice != null
                           ? Number(property.propertyPrice).toLocaleString("en-IN")
@@ -396,7 +394,7 @@ const Properties = () => {
                     <td className="px-5 py-4">
                       <span
                         className={`rounded-full border px-3 py-1 text-xs font-medium ${
-                          statusStyles[property.status] || "bg-gray-100 text-gray-600 border-gray-200"
+                          statusStyles[property.status] || "bg-[#25241E] text-[#A6A39A] border-[#3A3529]"
                         }`}
                       >
                         {property.status || "Unknown"}
@@ -408,7 +406,7 @@ const Properties = () => {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => openProperty(property._id)}
-                          className="rounded-lg p-2 text-[#244c3a] hover:bg-[#e9efe8]"
+                          className="rounded-lg p-2 text-[#C5A15A] transition hover:bg-[#2A261D] hover:text-[#D6B875]"
                           title="View property"
                         >
                           <Eye size={18} />
@@ -416,7 +414,7 @@ const Properties = () => {
 
                         <button
                           onClick={() => editProperty(property._id)}
-                          className="rounded-lg p-2 text-blue-600 hover:bg-blue-50"
+                          className="rounded-lg p-2 text-sky-400 transition hover:bg-sky-950/30"
                           title="Edit property"
                         >
                           <Pencil size={18} />
