@@ -17,6 +17,8 @@ import ScrollRevealProvider from "./components/ScrollRevealProvider.jsx";
 import AwardsDetail from "./pages/project/AwardsDetail.jsx";
 import AboutPage from "./components/about/AboutPage.jsx";
 import ContactSection from "./components/contact/ContactSection.jsx";
+import CreateAwards from "./pages/admin/CreateAwards.jsx";
+import CreateTestimonial from "./pages/admin/CreateTestimonial.jsx";
 const App = () => {
   return (
     <BrowserRouter>
@@ -42,7 +44,8 @@ const App = () => {
           <Route path="/admin/leads/:id" element={<LeadDetail/>}/>
           <Route path="/admin/properties" element={<Properties/>}/>
           <Route path="/admin/properties/:id/edit" element={<EditProperty/>}/>
-
+          <Route path="/admin/create-awards" element={<CreateAwards/>}/>
+          <Route path="/admin/create-testimonial" element={<CreateTestimonial/>}/>
           
         </Route>
       </Routes>

@@ -149,129 +149,70 @@ const FeaturedProjects = () => {
 {!loading && !error && projects.length > 0 && (
   <>
     {/* Mobile Horizontal Carousel */}
-    <div className="md:hidden -mx-5 px-5">
-      <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 scrollbar-hide">
-        {projects.map((project, index) => (
-          <article
-            key={project._id}
-            data-reveal
-            className="group relative min-w-[85%] snap-center overflow-hidden rounded-2xl border border-[#C5A15A]/25 bg-black/30 shadow-[0_10px_40px_rgba(0,0,0,0.2)] backdrop-blur-md"
-          >
-            {/* Image */}
-            <div className="relative aspect-[4/3] overflow-hidden bg-black/30">
-              <img
-                src={project.propertyThumbnail?.url}
-                alt={project.propertyName}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
+    {/* Projects Grid - Mobile + Desktop */}
+<div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+  {projects.map((project, index) => (
+    <article
+      key={project._id}
+      data-reveal
+      style={{ transitionDelay: `${index * 150}ms` }}
+      className="group relative overflow-hidden rounded-2xl border border-[#C5A15A]/25 bg-black/30 shadow-[0_10px_40px_rgba(0,0,0,0.2)] backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#D5B46A]/70 hover:bg-black/45"
+    >
+      {/* Image */}
+      <div className="relative aspect-[4/3] overflow-hidden bg-black/30">
+        <img
+          src={project.propertyThumbnail?.url}
+          alt={project.propertyName}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
 
-              <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-[#D5B46A]/40 bg-black/45 px-4 py-2 text-xs font-semibold text-[#E8D39B] backdrop-blur-xl">
-                <Sparkles size={13} />
-                Featured Property
-              </span>
-            </div>
-
-            {/* Details */}
-            <div className="p-5">
-              <h3 className="font-serif text-2xl text-white">
-                {project.propertyName}
-              </h3>
-
-              <div className="mt-4 flex items-center gap-2 text-sm text-white/55">
-                <MapPin size={16} className="shrink-0 text-[#C5A15A]" />
-                {project.propertyLocation}
-              </div>
-
-              <div className="my-5 h-px bg-gradient-to-r from-[#C5A15A]/40 via-white/10 to-transparent" />
-
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs tracking-wide text-white/40">
-                    PROPERTY SIZE
-                  </p>
-                  <p className="mt-2 text-sm font-semibold text-white/90">
-                    {project.propertySize}
-                  </p>
-                </div>
-
-                <a
-                  href={`/projects/${project._id}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#B68D48] to-[#D6B875] px-5 py-2.5 text-xs font-semibold text-black"
-                >
-                  View Details
-                  <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
+        <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-[#D5B46A]/40 bg-black/45 px-4 py-2 text-xs font-semibold text-[#E8D39B] backdrop-blur-xl">
+          <Sparkles size={13} />
+          Featured Property
+        </span>
       </div>
 
-      <p className="mt-2 text-center text-xs tracking-widest text-[#D5B46A]/60">
-        SWIPE TO EXPLORE →
-      </p>
-    </div>
+      {/* Details */}
+      <div className="p-5 sm:p-6">
+        <h3 className="font-serif text-2xl text-white transition-colors group-hover:text-[#E8D39B]">
+          {project.propertyName}
+        </h3>
+
+        <div className="mt-4 flex items-center gap-2 text-sm text-white/55">
+          <MapPin size={16} className="shrink-0 text-[#C5A15A]" />
+          {project.propertyLocation}
+        </div>
+
+        <div className="my-5 h-px bg-gradient-to-r from-[#C5A15A]/40 via-white/10 to-transparent" />
+
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs tracking-wide text-white/40">
+              PROPERTY SIZE
+            </p>
+            <p className="mt-2 text-sm font-semibold text-white/90">
+              {project.propertySize}
+            </p>
+          </div>
+
+          <a
+            href={`/projects/${project._id}`}
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#B68D48] to-[#D6B875] px-5 py-2.5 text-xs font-semibold text-black transition hover:shadow-[0_0_25px_rgba(197,161,90,0.3)]"
+          >
+            View Details
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
 
     {/* Desktop Grid */}
-    <div className="hidden gap-8 md:grid md:grid-cols-2 lg:grid-cols-3">
-      {projects.map((project, index) => (
-        <article
-          key={project._id}
-          data-reveal
-          style={{ transitionDelay: `${index * 150}ms` }}
-          className="group relative overflow-hidden rounded-2xl border border-[#C5A15A]/25 bg-black/30 shadow-[0_10px_40px_rgba(0,0,0,0.2)] backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#D5B46A]/70 hover:bg-black/45"
-        >
-          <div className="relative aspect-[4/3] overflow-hidden bg-black/30">
-            <img
-              src={project.propertyThumbnail?.url}
-              alt={project.propertyName}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-
-            <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-[#D5B46A]/40 bg-black/45 px-4 py-2 text-xs font-semibold text-[#E8D39B] backdrop-blur-xl">
-              <Sparkles size={13} />
-              Featured Property
-            </span>
-          </div>
-
-          <div className="p-5 sm:p-6">
-            <h3 className="font-serif text-2xl text-white transition-colors group-hover:text-[#E8D39B]">
-              {project.propertyName}
-            </h3>
-
-            <div className="mt-4 flex items-center gap-2 text-sm text-white/55">
-              <MapPin size={16} className="shrink-0 text-[#C5A15A]" />
-              {project.propertyLocation}
-            </div>
-
-            <div className="my-5 h-px bg-gradient-to-r from-[#C5A15A]/40 via-white/10 to-transparent" />
-
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-xs tracking-wide text-white/40">PROPERTY SIZE</p>
-                <p className="mt-2 text-sm font-semibold text-white/90">
-                  {project.propertySize}
-                </p>
-              </div>
-
-              <a
-                href={`/projects/${project._id}`}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#B68D48] to-[#D6B875] px-5 py-2.5 text-xs font-semibold text-black transition hover:shadow-[0_0_25px_rgba(197,161,90,0.3)]"
-              >
-                View Details
-                <ArrowUpRight size={15} />
-              </a>
-            </div>
-          </div>
-        </article>
-      ))}
-    </div>
+    
   </>
 )}
 
