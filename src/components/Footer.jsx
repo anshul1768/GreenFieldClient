@@ -165,11 +165,11 @@ const Footer = () => {
 
               <a
                 data-reveal
-                href="tel:+910000000000"
+                href="tel:+919058321631"
                 className="flex items-center gap-3 text-sm text-white/55 transition-colors hover:text-[#C5A15A]"
               >
                 <Phone size={18} className="shrink-0 text-[#C5A15A]" />
-                +91 XXXXX XXXXX
+                +919058321631
               </a>
 
               <a
