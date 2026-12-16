@@ -41,7 +41,7 @@ const Navbar = () => {
   className="group flex shrink-0 items-center gap-2.5"
 >
   <img
-    src="img_04.PNG"
+    src="/img_04.PNG"
     alt="GreenFields Logo"
     className="h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-13 sm:w-13"
   />
