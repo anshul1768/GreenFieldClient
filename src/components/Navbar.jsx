@@ -32,22 +32,24 @@ const Navbar = () => {
 
       <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:h-[80px] sm:px-6 lg:px-12">
 
-        {/* Logo */}
-        <a
-          href="/"
-          onClick={closeMenu}
-          className="group flex shrink-0 flex-col"
-        >
-          <span className="bg-gradient-to-r from-[#E8D39B] via-[#C5A15A] to-[#F2DFAE] bg-clip-text text-lg font-semibold tracking-[0.15em] text-transparent transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(197,161,90,0.4)] sm:text-2xl sm:tracking-[0.2em]">
-            GREEN FIELD
-          </span>
+        
 
-          <span className="mt-0.5 flex items-center gap-1.5 text-[8px] tracking-[0.32em] text-white/50 sm:text-[10px] sm:tracking-[0.38em]">
-            <span className="h-px w-3 bg-[#C5A15A]/60" />
-            REAL ESTATE
-            <span className="h-px w-3 bg-[#C5A15A]/60" />
-          </span>
-        </a>
+{/* Logo */}
+<a
+  href="/"
+  onClick={closeMenu}
+  className="group flex shrink-0 items-center gap-2.5"
+>
+  <img
+    src="img_04.PNG"
+    alt="GreenFields Logo"
+    className="h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-13 sm:w-13"
+  />
+
+  <span className="bg-gradient-to-r from-[#E8D39B] via-[#C5A15A] to-[#F2DFAE] bg-clip-text text-xl font-semibold tracking-wide text-transparent transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(197,161,90,0.4)] sm:text-2xl">
+    GreenFields
+  </span>
+</a>
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-6 lg:flex xl:gap-10">
@@ -163,3 +165,6 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
+
+
