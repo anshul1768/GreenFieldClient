@@ -15,10 +15,10 @@ import {
 
 const Footer = () => {
   const quickLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About Us", href: "#about" },
-    { name: "Our Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "/" },
+    { name: "About Us", href: "/about" },
+    { name: "Our Projects", href: "/" },
+    { name: "Contact", href: "/contact" },
   ];
 
   const services = [
@@ -32,7 +32,7 @@ const Footer = () => {
   const socialLinks = [
     {
       name: "Instagram",
-      href: "https://www.instagram.com/",
+      href: "https://www.instagram.com/greenfield_tundla?dmpr=MTFteXJsZmZlcjE3",
       icon: FaInstagram,
     },
     {
@@ -42,7 +42,7 @@ const Footer = () => {
     },
     {
       name: "Facebook",
-      href: "https://www.facebook.com/",
+      href: "https://www.facebook.com/share/1CmUTbPXME/?mibextid=wwXIfr",
       icon: FaFacebookF,
     },
   ];
