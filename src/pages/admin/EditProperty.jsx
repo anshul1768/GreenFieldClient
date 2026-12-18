@@ -31,6 +31,7 @@ const initialForm = {
 
 const EditProperty = () => {
   const { id } = useParams();
+
   const navigate = useNavigate();
 
   const [form, setForm] = useState(initialForm);
@@ -56,7 +57,7 @@ const EditProperty = () => {
     try {
       setLoading(true);
       setError("");
-
+      console.log(id);
       const response = await api.get(`/api/admin/properties/${id}`);
 
       const property = response.data.data;
@@ -292,7 +293,7 @@ const EditProperty = () => {
       formData.append("connectivity", JSON.stringify(connectivity));
 
       const response = await api.patch(
-        `/api/admin/properties/${id}`,
+        `/api/admin/properties/${id}/edit`,
         formData
       );
 

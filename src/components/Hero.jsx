@@ -1,9 +1,39 @@
 
+import { useEffect, useState } from "react";
+import api from "../utils/axios";
+
 const Hero = () => {
+  const [property, setProperty] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const fetchProperty = async () => {
+      try {
+        const response = await api.get("/api/public/getprojects");
+
+        const properties = response.data?.data || [];
+
+        if (properties.length > 0) {
+          setProperty(properties[0]);
+        } else {
+          setError(true);
+        }
+      } catch (err) {
+        console.error("Failed to fetch property:", err);
+        setError(true);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProperty();
+  }, []);
+
   const features = [
     {
-      title: "Premium Properties",
-      subtitle: "Handpicked with care",
+      title: "Premium Property",
+      subtitle: "Thoughtfully designed",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
           <path d="M3 10.5 12 3l9 7.5" />
@@ -35,8 +65,8 @@ const Hero = () => {
       ),
     },
     {
-      title: "Prime Locations",
-      subtitle: "Places worth living",
+      title: "Prime Location",
+      subtitle: "A place worth living",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
           <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
@@ -46,27 +76,43 @@ const Hero = () => {
     },
   ];
 
+  const backgroundImage = property?.propertyThumbnail?.url;
+
   return (
     <section
       id="home"
       className="relative isolate overflow-hidden bg-[#0B0B0B] text-white"
     >
-      {/* Background image */}
-      <div className="absolute inset-0 -z-10">
-        <img
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
-          alt="Modern luxury home surrounded by greenery"
-          fetchPriority="high"
-          className="h-full w-full object-cover object-center"
-        />
+      {/* Background */}
+      <div className="absolute inset-0 -z-10 bg-[#15130F]">
 
-        {/* Dark overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0B] via-[#0B0B0B]/95 via-[55%] to-[#0B0B0B]/30" />
+        {backgroundImage && (
+          <img
+            src={backgroundImage}
+            alt={property?.propertyName || "Green Field property"}
+            fetchPriority="high"
+            className="h-full w-full object-cover object-center"
+          />
+        )}
+
+        {/* Fallback background */}
+        {!backgroundImage && (
+          <img
+            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
+            alt="Luxury residential property"
+            className="h-full w-full object-cover object-center"
+          />
+        )}
+
+        {/* Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0B] via-[#0B0B0B]/85 to-[#0B0B0B]/35" />
+
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-transparent to-[#0B0B0B]/20" />
       </div>
 
-      {/* Hero content */}
-      <div className="mx-auto flex min-h-[720px] max-w-7xl items-center px-5 pb-64 pt-24 sm:min-h-[750px] sm:px-8 sm:pb-52 lg:min-h-[780px] lg:px-12 lg:pb-48 lg:pt-28">
+      {/* Hero Content */}
+      <div className="mx-auto flex min-h-[760px] max-w-7xl items-center px-5 pb-64 pt-24 sm:min-h-[750px] sm:px-8 sm:pb-52 lg:min-h-[780px] lg:px-12 lg:pb-48 lg:pt-28">
+
         <div className="max-w-3xl">
 
           {/* Badge */}
@@ -74,22 +120,14 @@ const Hero = () => {
             data-reveal
             className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#C5A15A]/40 bg-black/40 px-4 py-2.5 backdrop-blur-md"
           >
-            <svg
-              className="h-4 w-4 text-[#C5A15A]"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path d="M20.5 3.5C12 4 5.5 8 4 14.5c-.5 2 0 4 1.5 5.5C12 17.5 18 12 20.5 3.5Z" />
-              <path
-                d="M4 21c3-6 7-9 12-12"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-            </svg>
+            <span className="h-2 w-2 rounded-full bg-[#C5A15A]" />
 
             <span className="text-xs font-medium tracking-[0.15em] text-[#D5B46A] sm:text-sm">
-              LIVE BETTER · INVEST SMARTER
+              {loading
+                ? "DISCOVER YOUR NEXT ADDRESS"
+                : property?.status === "Available"
+                  ? "PROPERTY AVAILABLE"
+                  : "WELCOME TO GREEN FIELD"}
             </span>
           </div>
 
@@ -98,34 +136,64 @@ const Hero = () => {
             data-reveal
             className="font-serif text-5xl font-medium leading-[1.08] tracking-[-0.04em] text-[#F5F5F5] sm:text-6xl md:text-7xl lg:text-[84px]"
           >
-            Find Your
-            <br />
-            Dream Home
-            <br />
-            <span className="italic text-[#C5A15A]">
-              with Green Field.
-            </span>
+            {loading ? (
+              <>
+                Discover Your
+                <br />
+                Dream Space
+              </>
+            ) : property ? (
+              <>
+                Welcome to
+                <br />
+                <span className="italic text-[#C5A15A]">
+                  {property.propertyName}.
+                </span>
+              </>
+            ) : (
+              <>
+                Find Your
+                <br />
+                <span className="italic text-[#C5A15A]">
+                  Dream Property.
+                </span>
+              </>
+            )}
           </h1>
 
           {/* Description */}
           <p
             data-reveal
-            className="mt-7 max-w-xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8"
+            className="mt-7 max-w-xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8"
           >
-            Discover exceptional properties, thoughtfully chosen
-            locations, and spaces where your next chapter begins.
+            {property
+              ? `${property.propertyLocation} — Discover a space designed for your future.`
+              : "Discover a thoughtfully designed property with the right location and a place to call your own."}
           </p>
 
-          {/* CTA buttons */}
+          {/* Property Highlights */}
+          {property && (
+            <div data-reveal className="mt-6 flex flex-wrap gap-3">
+              <span className="rounded-full border border-[#C5A15A]/40 bg-black/40 px-5 py-2.5 text-sm font-medium text-[#E8D39B] backdrop-blur-md">
+                {property.propertySize}
+              </span>
+
+              <span className="rounded-full border border-[#C5A15A]/40 bg-black/40 px-5 py-2.5 text-sm font-medium text-[#E8D39B] backdrop-blur-md">
+                {property.propertyType}
+              </span>
+            </div>
+          )}
+
+          {/* CTA */}
           <div
             data-reveal
             className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center"
           >
             <a
-              href="#projects"
+              href="#gallery"
               className="group inline-flex min-h-14 items-center justify-center gap-4 rounded-full bg-[#C5A15A] px-8 py-4 text-sm font-semibold text-[#101010] transition-all duration-300 hover:bg-[#D5B46A] hover:shadow-[0_8px_30px_rgba(197,161,90,0.2)] sm:w-fit"
             >
-              Explore Projects
+              Explore Property
 
               <svg
                 className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
@@ -145,23 +213,24 @@ const Hero = () => {
               href="#contact"
               className="inline-flex min-h-14 items-center justify-center rounded-full border border-[#C5A15A]/60 bg-black/20 px-8 py-4 text-sm font-medium text-[#E5D3AA] backdrop-blur-sm transition-all duration-300 hover:border-[#C5A15A] hover:bg-[#C5A15A]/10 sm:w-fit"
             >
-              Get In Touch
+              Book a Site Visit
             </a>
           </div>
 
-          {/* Supporting text */}
+          {/* Supporting Text */}
           <div data-reveal className="mt-9 flex items-center gap-4">
             <div className="h-px w-12 bg-[#C5A15A]/70" />
 
-            <p className="text-xs tracking-wide text-white/55 sm:text-sm">
+            <p className="text-xs tracking-wide text-white/65 sm:text-sm">
               Your future begins with the right address.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Features strip */}
+      {/* Features Strip */}
       <div className="absolute bottom-5 left-1/2 z-10 w-[calc(100%-2rem)] -translate-x-1/2 sm:bottom-8 sm:w-[calc(100%-4rem)] lg:bottom-10 lg:w-[calc(100%-6rem)] max-w-7xl">
+
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-[#C5A15A]/25 bg-[#111111]/95 shadow-2xl backdrop-blur-xl md:grid-cols-4">
 
           {features.map((feature, index) => (

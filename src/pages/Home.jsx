@@ -8,7 +8,9 @@ import WhyChooseUs from "../components/home/WhyChooseUS";
 import Testimonials from "../components/home/Testimonials";
 import Awards from "../components/home/Awards";
 import FloatingChatbot from "../components/chatbot/FloatingChatbot ";
-
+import AboutGreenField from "../components/AboutGreenField";
+import Gallery from "../components/gallery/Gallery";
+import Details from "../components/about/components/PropertyOverview";
 const Home = () => {
   return (
     <main className="relative min-h-screen bg-[#0D0D0B] text-white">
@@ -44,8 +46,11 @@ const Home = () => {
 
         <Hero />
 
-        <FeaturedProjects />
+        {/* <FeaturedProjects /> */}
+        <AboutGreenField/>
+        <Gallery/>
 
+        <Details/>
         <WhyChooseUs />
 
         <Awards />

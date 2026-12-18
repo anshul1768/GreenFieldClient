@@ -14,7 +14,7 @@ const Navbar = () => {
 
   const navLinks = [
     { name: "Home", href: "/" },
-    { name: "Projects", href: "/projects" },
+    { name: "Gallery", href: "/gallery" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
   ];
@@ -32,24 +32,22 @@ const Navbar = () => {
 
       <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:h-[80px] sm:px-6 lg:px-12">
 
-        
+        {/* Logo */}
+        <a
+          href="/"
+          onClick={closeMenu}
+          className="group flex shrink-0 items-center gap-2.5"
+        >
+          <img
+            src="/img_04.PNG"
+            alt="GreenFields Logo"
+            className="h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-13 sm:w-13"
+          />
 
-{/* Logo */}
-<a
-  href="/"
-  onClick={closeMenu}
-  className="group flex shrink-0 items-center gap-2.5"
->
-  <img
-    src="/img_04.PNG"
-    alt="GreenFields Logo"
-    className="h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-13 sm:w-13"
-  />
-
-  <span className="bg-gradient-to-r from-[#E8D39B] via-[#C5A15A] to-[#F2DFAE] bg-clip-text text-xl font-semibold tracking-wide text-transparent transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(197,161,90,0.4)] sm:text-2xl">
-    GreenFields
-  </span>
-</a>
+          <span className="bg-gradient-to-r from-[#E8D39B] via-[#C5A15A] to-[#F2DFAE] bg-clip-text text-xl font-semibold tracking-wide text-transparent transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(197,161,90,0.4)] sm:text-2xl">
+            GreenFields
+          </span>
+        </a>
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-6 lg:flex xl:gap-10">
@@ -165,6 +163,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
-
-

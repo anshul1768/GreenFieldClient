@@ -19,6 +19,7 @@ import AboutPage from "./components/about/AboutPage.jsx";
 import ContactSection from "./components/contact/ContactSection.jsx";
 import CreateAwards from "./pages/admin/CreateAwards.jsx";
 import CreateTestimonial from "./pages/admin/CreateTestimonial.jsx";
+import Gallery from "./components/gallery/Gallery.jsx";
 const App = () => {
   return (
     <BrowserRouter>
@@ -27,8 +28,8 @@ const App = () => {
         {/* Public Website */}
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/projects/:id" element={<ProjectDetails />} />
-
+          {/* <Route path="/projects/:id" element={<ProjectDetails />} /> */}
+          <Route path="/gallery" element={<Gallery/>}/>
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/register" element={<AdminRegister />} />
           <Route path="/awardsdetail" element={<AwardsDetail/>}/>
