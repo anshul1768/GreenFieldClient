@@ -4,9 +4,7 @@ import {
   MapPin,
   ArrowUpRight,
   Sparkles,
-  Ruler,
   Building2,
-  CheckCircle2,
   CalendarDays,
 } from "lucide-react";
 import api from "../utils/axios";
@@ -220,91 +218,9 @@ const AboutGreenField = () => {
               >
                 Discover {property.propertyName}, a residential property
                 located at {property.propertyLocation}. Explore its
-                thoughtfully presented spaces, property details and
-                location to find out if it is the right choice for you.
+                thoughtfully presented spaces and discover what makes
+                this property a place worth exploring.
               </p>
-
-              {/* Property Highlights */}
-              <div
-                data-reveal
-                className="mt-8 grid grid-cols-2 gap-4"
-              >
-
-                {/* Size */}
-                <div className="rounded-2xl border border-[#C5A15A]/20 bg-white/[0.03] p-4 transition-all duration-300 hover:border-[#C5A15A]/50 sm:p-5">
-                  <Ruler
-                    size={22}
-                    className="text-[#C5A15A]"
-                  />
-
-                  <p className="mt-4 text-[10px] font-medium tracking-[0.15em] text-white/45 sm:text-xs">
-                    PROPERTY SIZE
-                  </p>
-
-                  <p className="mt-2 text-lg font-semibold text-[#E8D39B] sm:text-xl">
-                    {property.propertySize || "On Request"}
-                  </p>
-                </div>
-
-                {/* Type */}
-                <div className="rounded-2xl border border-[#C5A15A]/20 bg-white/[0.03] p-4 transition-all duration-300 hover:border-[#C5A15A]/50 sm:p-5">
-                  <Building2
-                    size={22}
-                    className="text-[#C5A15A]"
-                  />
-
-                  <p className="mt-4 text-[10px] font-medium tracking-[0.15em] text-white/45 sm:text-xs">
-                    PROPERTY TYPE
-                  </p>
-
-                  <p className="mt-2 text-lg font-semibold text-[#E8D39B] sm:text-xl">
-                    {property.propertyType || "Residential"}
-                  </p>
-                </div>
-
-              </div>
-
-              {/* Availability */}
-              <div
-                data-reveal
-                className="mt-5 flex items-center gap-3 rounded-xl border border-[#C5A15A]/20 bg-[#C5A15A]/[0.05] px-5 py-4"
-              >
-                <CheckCircle2
-                  size={20}
-                  className="shrink-0 text-[#C5A15A]"
-                />
-
-                <div>
-                  <p className="text-xs text-white/45">
-                    PROPERTY STATUS
-                  </p>
-
-                  <p className="mt-1 text-sm font-semibold text-[#E8D39B]">
-                    {property.status || "Contact for Availability"}
-                  </p>
-                </div>
-              </div>
-
-              {/* Location */}
-              <div
-                data-reveal
-                className="mt-6 flex items-start gap-3"
-              >
-                <MapPin
-                  size={20}
-                  className="mt-1 shrink-0 text-[#C5A15A]"
-                />
-
-                <div>
-                  <p className="text-xs font-semibold tracking-wider text-white/45">
-                    PROPERTY LOCATION
-                  </p>
-
-                  <p className="mt-2 text-sm leading-6 text-white/75">
-                    {property.propertyLocation}
-                  </p>
-                </div>
-              </div>
 
               {/* CTA Buttons */}
               <div
