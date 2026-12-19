@@ -65,8 +65,8 @@ const ContactSection = () => {
     {
       icon: Phone,
       title: "Call Us",
-      value: "+91 XXXXX XXXXX",
-      link: "tel:+91XXXXXXXXXX",
+      value: "+919058321631",
+      link: "tel:+919058321631",
     },
     {
       icon: Mail,
@@ -199,7 +199,7 @@ const ContactSection = () => {
               </p>
 
               <a
-                href="https://wa.me/91XXXXXXXXXX"
+                href="https://wa.me/919058321631"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-3 rounded-lg border border-[#C6A15B] px-5 py-3 text-sm font-semibold text-[#C6A15B] transition-all duration-300 hover:bg-[#C6A15B] hover:text-black sm:w-auto"
