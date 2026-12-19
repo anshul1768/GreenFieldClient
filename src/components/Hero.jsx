@@ -11,7 +11,6 @@ const Hero = () => {
     const fetchProperty = async () => {
       try {
         const response = await api.get("/api/public/getprojects");
-
         const properties = response.data?.data || [];
 
         if (properties.length > 0) {
@@ -78,36 +77,41 @@ const Hero = () => {
 
   const backgroundImage = property?.propertyThumbnail?.url;
 
+  const fallbackImage =
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85";
+
+  const heroImage = backgroundImage || fallbackImage;
+
   return (
     <section
       id="home"
       className="relative isolate overflow-hidden bg-[#0B0B0B] text-white"
     >
-      {/* Background */}
-      <div className="absolute inset-0 -z-10 bg-[#15130F]">
+      {/* Background Image Layer */}
+      <div className="absolute inset-0 -z-10 overflow-hidden bg-[#15130F]">
 
-        {backgroundImage && (
+        {/* Blurred Background */}
+        <img
+          src={heroImage}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl"
+        />
+
+        {/* Main Image - Complete Image Visible */}
+        <div className="absolute inset-0 flex items-center justify-center">
           <img
-            src={backgroundImage}
+            src={heroImage}
             alt={property?.propertyName || "Green Field property"}
             fetchPriority="high"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-contain object-center"
           />
-        )}
+        </div>
 
-        {/* Fallback background */}
-        {!backgroundImage && (
-          <img
-            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
-            alt="Luxury residential property"
-            className="h-full w-full object-cover object-center"
-          />
-        )}
+        {/* Dark Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0B]/95 via-[#0B0B0B]/70 to-[#0B0B0B]/30" />
 
-        {/* Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0B] via-[#0B0B0B]/85 to-[#0B0B0B]/35" />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-transparent to-[#0B0B0B]/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-transparent to-[#0B0B0B]/25" />
       </div>
 
       {/* Hero Content */}
@@ -229,7 +233,7 @@ const Hero = () => {
       </div>
 
       {/* Features Strip */}
-      <div className="absolute bottom-5 left-1/2 z-10 w-[calc(100%-2rem)] -translate-x-1/2 sm:bottom-8 sm:w-[calc(100%-4rem)] lg:bottom-10 lg:w-[calc(100%-6rem)] max-w-7xl">
+      <div className="absolute bottom-5 left-1/2 z-10 w-[calc(100%-2rem)] max-w-7xl -translate-x-1/2 sm:bottom-8 sm:w-[calc(100%-4rem)] lg:bottom-10 lg:w-[calc(100%-6rem)]">
 
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-[#C5A15A]/25 bg-[#111111]/95 shadow-2xl backdrop-blur-xl md:grid-cols-4">
 

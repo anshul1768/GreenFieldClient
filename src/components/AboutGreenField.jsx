@@ -67,7 +67,7 @@ const AboutGreenField = () => {
             <Sparkles size={14} className="text-[#D5B46A]" />
 
             <span className="text-[10px] font-semibold tracking-[0.3em] text-[#D5B46A] sm:text-xs">
-              DISCOVER GREEN FIELD
+              DISCOVER GREEN FIELDS
             </span>
           </div>
 
@@ -85,7 +85,7 @@ const AboutGreenField = () => {
             data-reveal
             className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white/55 sm:text-base"
           >
-            Discover Green Field — explore the property, its location
+            Discover Green Fields — explore the property, its location
             and everything you need to know before taking your next step.
           </p>
         </div>

@@ -84,7 +84,7 @@ const PropertyOverview = () => {
             <div className="flex items-center gap-3 mb-6">
               <span className="w-10 h-px bg-[#C5A15A]" />
               <p className="text-[#C5A15A] text-xs tracking-[0.3em] uppercase">
-                Discover Green Field
+                Discover Green Fields
               </p>
             </div>
 
