@@ -29,9 +29,11 @@ const initialForm = {
   status: "Available",
 };
 
+const inputClass =
+  "w-full rounded-xl border border-[#3A3529] bg-[#151512] px-4 py-3 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]";
+
 const EditProperty = () => {
   const { id } = useParams();
-
   const navigate = useNavigate();
 
   const [form, setForm] = useState(initialForm);
@@ -40,6 +42,7 @@ const EditProperty = () => {
   const [existingThumbnail, setExistingThumbnail] = useState(null);
   const [removeThumbnail, setRemoveThumbnail] = useState(false);
 
+  // New images contain both File and custom name
   const [newImages, setNewImages] = useState([]);
   const [existingImages, setExistingImages] = useState([]);
 
@@ -52,14 +55,13 @@ const EditProperty = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  // Fetch property details
+  // Fetch property
   const fetchProperty = async () => {
     try {
       setLoading(true);
       setError("");
-      console.log(id);
-      const response = await api.get(`/api/admin/properties/${id}`);
 
+      const response = await api.get(`/api/admin/properties/${id}`);
       const property = response.data.data;
 
       if (!property) {
@@ -76,7 +78,13 @@ const EditProperty = () => {
       });
 
       setExistingThumbnail(property.propertyThumbnail || null);
-      setExistingImages(property.propertyImages || []);
+
+      setExistingImages(
+        (property.propertyImages || []).map((image) => ({
+          ...image,
+          name: image.name || "",
+        }))
+      );
 
       setAmenities(
         (property.amenities || []).map((item) => ({
@@ -100,7 +108,6 @@ const EditProperty = () => {
       );
     } catch (err) {
       console.error("Fetch Property Error:", err);
-
       setError(
         err.response?.data?.message ||
         err.message ||
@@ -125,17 +132,24 @@ const EditProperty = () => {
     }));
   };
 
-  // Thumbnail handler
+  // Thumbnail upload
   const handleThumbnailChange = (e) => {
     const file = e.target.files?.[0];
 
     if (!file) return;
 
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setError("Only JPG, PNG and WEBP images are allowed.");
+      e.target.value = "";
+      return;
+    }
+
     setThumbnail(file);
     setRemoveThumbnail(false);
+    setError("");
   };
 
-  // Gallery image handler
+  // Gallery upload
   const handleImagesChange = (e) => {
     const files = Array.from(e.target.files || []);
 
@@ -155,24 +169,50 @@ const EditProperty = () => {
       setError("");
     }
 
-    setNewImages((prev) => [...prev, ...validFiles]);
+    setNewImages((prev) => [
+      ...prev,
+      ...validFiles.map((file) => ({
+        file,
+        name: "",
+      })),
+    ]);
 
     e.target.value = "";
   };
 
+  // Remove existing gallery image
   const removeExistingImage = (index) => {
     setExistingImages((prev) =>
       prev.filter((_, i) => i !== index)
     );
   };
 
+  // Remove newly uploaded image
   const removeNewImage = (index) => {
     setNewImages((prev) =>
       prev.filter((_, i) => i !== index)
     );
   };
 
-  // Amenities handlers
+  // Update existing image custom name
+  const updateExistingImageName = (index, value) => {
+    setExistingImages((prev) =>
+      prev.map((image, i) =>
+        i === index ? { ...image, name: value } : image
+      )
+    );
+  };
+
+  // Update new image custom name
+  const updateNewImageName = (index, value) => {
+    setNewImages((prev) =>
+      prev.map((image, i) =>
+        i === index ? { ...image, name: value } : image
+      )
+    );
+  };
+
+  // Amenities
   const addAmenity = () => {
     setAmenities((prev) => [
       ...prev,
@@ -194,7 +234,7 @@ const EditProperty = () => {
     );
   };
 
-  // FAQ handlers
+  // FAQs
   const addFaq = () => {
     setFaqs((prev) => [
       ...prev,
@@ -216,7 +256,7 @@ const EditProperty = () => {
     );
   };
 
-  // Connectivity handlers
+  // Connectivity
   const addConnectivity = () => {
     setConnectivity((prev) => [
       ...prev,
@@ -247,13 +287,26 @@ const EditProperty = () => {
       setError("");
       setSuccess("");
 
-      if (!form.propertyName.trim() || !form.propertyLocation.trim()) {
+      if (
+        !form.propertyName.trim() ||
+        !form.propertyLocation.trim()
+      ) {
         setError("Property name and location are required.");
         return;
       }
 
       if (!thumbnail && !existingThumbnail && !removeThumbnail) {
         setError("Please upload a property thumbnail.");
+        return;
+      }
+
+      if (existingImages.some((image) => !image.name?.trim())) {
+        setError("Please enter a name for every existing gallery image.");
+        return;
+      }
+
+      if (newImages.some((image) => !image.name?.trim())) {
+        setError("Please enter a name for every new gallery image.");
         return;
       }
 
@@ -266,17 +319,14 @@ const EditProperty = () => {
       formData.append("propertyType", form.propertyType);
       formData.append("status", form.status);
 
-      // Existing gallery images retained after editing
+      // Existing gallery images with updated custom names
       formData.append(
         "existingImages",
         JSON.stringify(existingImages)
       );
 
-      // Thumbnail
-      formData.append(
-        "removeThumbnail",
-        String(removeThumbnail)
-      );
+      // Thumbnail - no name required
+      formData.append("removeThumbnail", String(removeThumbnail));
 
       if (thumbnail) {
         formData.append("thumbnail", thumbnail);
@@ -284,10 +334,17 @@ const EditProperty = () => {
 
       // New gallery images
       newImages.forEach((image) => {
-        formData.append("images", image);
+        formData.append("images", image.file);
       });
 
-      // Other property details
+      // Names are aligned with the uploaded images by array index
+      formData.append(
+        "imageNames",
+        JSON.stringify(
+          newImages.map((image) => image.name.trim())
+        )
+      );
+
       formData.append("amenities", JSON.stringify(amenities));
       formData.append("faqs", JSON.stringify(faqs));
       formData.append("connectivity", JSON.stringify(connectivity));
@@ -321,7 +378,10 @@ const EditProperty = () => {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#11110F]">
-        <RefreshCw className="animate-spin text-[#C5A15A]" size={30} />
+        <RefreshCw
+          className="animate-spin text-[#C5A15A]"
+          size={30}
+        />
       </div>
     );
   }
@@ -410,7 +470,7 @@ const EditProperty = () => {
                 onChange={handleChange}
                 required
                 placeholder="Enter property name"
-                className="w-full rounded-xl border border-[#3A3529] bg-[#151512] px-4 py-3 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
+                className={inputClass}
               />
             </div>
 
@@ -440,7 +500,7 @@ const EditProperty = () => {
                 value={form.propertySize}
                 onChange={handleChange}
                 placeholder="e.g. 2000 Sq. Ft."
-                className="w-full rounded-xl border border-[#3A3529] bg-[#151512] px-4 py-3 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
+                className={inputClass}
               />
             </div>
 
@@ -470,7 +530,7 @@ const EditProperty = () => {
                 name="propertyType"
                 value={form.propertyType}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-[#3A3529] bg-[#151512] px-4 py-3 text-sm text-[#F5F0E6] outline-none focus:border-[#C5A15A]"
+                className={inputClass}
               >
                 <option value="Apartment">Apartment</option>
                 <option value="Villa">Villa</option>
@@ -488,7 +548,7 @@ const EditProperty = () => {
                 name="status"
                 value={form.status}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-[#3A3529] bg-[#151512] px-4 py-3 text-sm text-[#F5F0E6] outline-none focus:border-[#C5A15A]"
+                className={inputClass}
               >
                 <option value="Available">Available</option>
                 <option value="Not available">Not available</option>
@@ -513,7 +573,7 @@ const EditProperty = () => {
             </div>
           </div>
 
-          {/* Thumbnail */}
+          {/* Thumbnail - No name field */}
           <div className="mb-7">
             <label className="mb-3 block text-sm font-medium">
               Property Thumbnail
@@ -527,10 +587,11 @@ const EditProperty = () => {
                     alt="New thumbnail"
                     className="h-36 w-48 rounded-xl border border-[#3A3529] object-cover"
                   />
+
                   <button
                     type="button"
                     onClick={() => setThumbnail(null)}
-                    className="absolute -right-2 -top-2 rounded-full bg-red-950/300 p-1 text-[#11110F]"
+                    className="absolute -right-2 -top-2 rounded-full bg-red-500 p-1 text-white"
                   >
                     <X size={15} />
                   </button>
@@ -542,50 +603,26 @@ const EditProperty = () => {
                     alt="Current thumbnail"
                     className="h-36 w-48 rounded-xl border border-[#3A3529] object-cover"
                   />
+
                   <button
                     type="button"
                     onClick={() => {
                       setRemoveThumbnail(true);
                       setExistingThumbnail(null);
                     }}
-                    className="absolute -right-2 -top-2 rounded-full bg-red-950/300 p-1 text-[#11110F]"
+                    className="absolute -right-2 -top-2 rounded-full bg-red-500 p-1 text-white"
                   >
                     <X size={15} />
                   </button>
-                  <p className="mt-2 text-xs text-[#A6A39A]">
-                    Current thumbnail
-                  </p>
                 </div>
-              ) : (
-                <label className="flex h-36 w-48 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#4A4538] text-[#8F8A7F] hover:border-[#C5A15A] hover:text-[#D6B875]">
-                  <ImagePlus size={28} />
-                  <span className="mt-2 text-sm">Upload Thumbnail</span>
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    onChange={handleThumbnailChange}
-                    className="hidden"
-                  />
-                </label>
-              )}
+              ) : null}
 
-              {thumbnail && (
+              {(!existingThumbnail || removeThumbnail || thumbnail) && (
                 <label className="flex h-36 w-48 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#4A4538] text-[#8F8A7F] hover:border-[#C5A15A] hover:text-[#D6B875]">
                   <ImagePlus size={28} />
-                  <span className="mt-2 text-sm">Change Thumbnail</span>
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    onChange={handleThumbnailChange}
-                    className="hidden"
-                  />
-                </label>
-              )}
-
-              {existingThumbnail && removeThumbnail && !thumbnail && (
-                <label className="flex h-36 w-48 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#4A4538] text-[#8F8A7F] hover:border-[#C5A15A] hover:text-[#D6B875]">
-                  <ImagePlus size={28} />
-                  <span className="mt-2 text-sm">Upload Thumbnail</span>
+                  <span className="mt-2 text-sm">
+                    Upload Thumbnail
+                  </span>
                   <input
                     type="file"
                     accept="image/jpeg,image/png,image/webp"
@@ -611,43 +648,79 @@ const EditProperty = () => {
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
 
+              {/* Existing Images */}
               {existingImages.map((image, index) => (
-                <div key={image.public_id || index} className="relative">
+                <div
+                  key={image.public_id || index}
+                  className="relative min-w-0"
+                >
                   <img
                     src={image.url}
-                    alt={`Property ${index + 1}`}
+                    alt={image.name || `Gallery image ${index + 1}`}
                     className="h-32 w-full rounded-xl border border-[#3A3529] object-cover"
                   />
 
                   <button
                     type="button"
                     onClick={() => removeExistingImage(index)}
-                    className="absolute right-2 top-2 rounded-full bg-red-950/300 p-1.5 text-[#11110F]"
+                    className="absolute right-2 top-2 rounded-full bg-red-500 p-1.5 text-white"
                   >
                     <X size={14} />
                   </button>
 
-                  <p className="mt-1 text-xs text-[#8F8A7F]">Existing image</p>
+                  <label className="mt-2 block text-xs text-[#A6A39A]">
+                    Image name
+                    <input
+                      value={image.name || ""}
+                      onChange={(e) =>
+                        updateExistingImageName(index, e.target.value)
+                      }
+                      placeholder="Enter image name"
+                      className={`${inputClass} mt-1 px-2 py-2 text-xs`}
+                    />
+                  </label>
+
+                  <span className="text-[10px] text-[#8F8A7F]">
+                    Existing image
+                  </span>
                 </div>
               ))}
 
+              {/* New Images */}
               {newImages.map((image, index) => (
-                <div key={`${image.name}-${index}`} className="relative">
+                <div
+                  key={`${image.file.name}-${index}`}
+                  className="relative min-w-0"
+                >
                   <img
-                    src={URL.createObjectURL(image)}
-                    alt={`New property ${index + 1}`}
+                    src={URL.createObjectURL(image.file)}
+                    alt={image.name || image.file.name}
                     className="h-32 w-full rounded-xl border border-[#3A3529] object-cover"
                   />
 
                   <button
                     type="button"
                     onClick={() => removeNewImage(index)}
-                    className="absolute right-2 top-2 rounded-full bg-red-950/300 p-1.5 text-[#11110F]"
+                    className="absolute right-2 top-2 rounded-full bg-red-500 p-1.5 text-white"
                   >
                     <X size={14} />
                   </button>
 
-                  <p className="mt-1 text-xs text-[#8F8A7F]">New image</p>
+                  <label className="mt-2 block text-xs text-[#A6A39A]">
+                    Image name
+                    <input
+                      value={image.name}
+                      onChange={(e) =>
+                        updateNewImageName(index, e.target.value)
+                      }
+                      placeholder="Enter image name"
+                      className={`${inputClass} mt-1 px-2 py-2 text-xs`}
+                    />
+                  </label>
+
+                  <span className="text-[10px] text-[#8F8A7F]">
+                    New image
+                  </span>
                 </div>
               ))}
 
@@ -701,7 +774,7 @@ const EditProperty = () => {
                     updateAmenity(index, "name", e.target.value)
                   }
                   placeholder="Amenity name"
-                  className="rounded-lg border border-[#3A3529] bg-[#151512] px-3 py-2 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
+                  className={inputClass}
                 />
 
                 <input
@@ -710,7 +783,7 @@ const EditProperty = () => {
                     updateAmenity(index, "icon", e.target.value)
                   }
                   placeholder="Icon name / URL"
-                  className="rounded-lg border border-[#3A3529] bg-[#151512] px-3 py-2 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
+                  className={inputClass}
                 />
 
                 <button
@@ -738,8 +811,11 @@ const EditProperty = () => {
               <div className="rounded-xl bg-[#2A261D] p-3 text-[#C5A15A]">
                 <HelpCircle size={21} />
               </div>
+
               <div>
-                <h2 className="font-semibold">Frequently Asked Questions</h2>
+                <h2 className="font-semibold">
+                  Frequently Asked Questions
+                </h2>
                 <p className="text-sm text-[#A6A39A]">
                   Manage property FAQs
                 </p>
@@ -782,7 +858,7 @@ const EditProperty = () => {
                     updateFaq(index, "question", e.target.value)
                   }
                   placeholder="Enter question"
-                  className="mb-3 w-full rounded-lg border border-[#3A3529] bg-[#151512] px-3 py-3 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
+                  className={`${inputClass} mb-3`}
                 />
 
                 <textarea
@@ -792,7 +868,7 @@ const EditProperty = () => {
                   }
                   placeholder="Enter answer"
                   rows={3}
-                  className="w-full rounded-lg border border-[#3A3529] bg-[#151512] px-3 py-3 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
+                  className={inputClass}
                 />
               </div>
             ))}
@@ -812,6 +888,7 @@ const EditProperty = () => {
               <div className="rounded-xl bg-[#2A261D] p-3 text-[#C5A15A]">
                 <Wifi size={21} />
               </div>
+
               <div>
                 <h2 className="font-semibold">Connectivity</h2>
                 <p className="text-sm text-[#A6A39A]">
@@ -841,7 +918,7 @@ const EditProperty = () => {
                   onChange={(e) =>
                     updateConnectivity(index, "way", e.target.value)
                   }
-                  className="rounded-lg border border-[#3A3529] bg-[#151512] px-3 py-2 text-sm text-[#F5F0E6] outline-none focus:border-[#C5A15A]"
+                  className={inputClass}
                 >
                   <option value="railway">Railway</option>
                   <option value="airport">Airport</option>
@@ -854,7 +931,7 @@ const EditProperty = () => {
                     updateConnectivity(index, "symbol", e.target.value)
                   }
                   placeholder="Symbol / icon"
-                  className="rounded-lg border border-[#3A3529] bg-[#151512] px-3 py-2 text-sm text-[#F5F0E6] outline-none placeholder:text-[#777267] focus:border-[#C5A15A]"
+                  className={inputClass}
                 />
 
                 <button

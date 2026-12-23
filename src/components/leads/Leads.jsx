@@ -141,7 +141,6 @@ const Leads = () => {
 
       {/* Page Header */}
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-
         <div>
           <h1 className="text-2xl font-semibold tracking-wide sm:text-3xl">
             Leads Management
@@ -167,7 +166,6 @@ const Leads = () => {
 
       {/* Statistics */}
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-
         {statCards.map((stat) => {
           const Icon = stat.icon;
 
@@ -177,7 +175,6 @@ const Leads = () => {
               className="group rounded-2xl border border-[#2A2A2A] bg-[#171717] p-5 transition-all duration-300 hover:border-[#C5A15A]/50 hover:shadow-[0_0_20px_rgba(197,161,90,0.06)]"
             >
               <div className="flex items-center justify-between">
-
                 <div>
                   <p className="text-sm text-gray-400">
                     {stat.title}
@@ -191,12 +188,10 @@ const Leads = () => {
                 <div className="rounded-xl border border-[#C5A15A]/20 bg-[#C5A15A]/10 p-3 text-[#C5A15A] transition-colors group-hover:bg-[#C5A15A]/20">
                   <Icon size={22} />
                 </div>
-
               </div>
             </div>
           );
         })}
-
       </div>
 
       {/* Error */}
@@ -211,7 +206,6 @@ const Leads = () => {
 
         {/* Table Header */}
         <div className="border-b border-[#2A2A2A] p-5 sm:p-6">
-
           <div className="mb-5">
             <h2 className="text-lg font-semibold text-white">
               All Customer Leads
@@ -224,7 +218,6 @@ const Leads = () => {
 
           {/* Search and Filters */}
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-
             <div className="flex items-center gap-3 rounded-xl border border-[#333] bg-[#101010] px-3 py-3 transition-colors focus-within:border-[#C5A15A]/60">
               <Search size={18} className="shrink-0 text-[#C5A15A]" />
 
@@ -266,21 +259,18 @@ const Leads = () => {
                 <option className="bg-[#171717]" value="chatbot">Chatbot</option>
               </select>
             </div>
-
           </div>
         </div>
 
         {/* Leads Table */}
         <div className="overflow-x-auto">
-
-          <table className="w-full min-w-[1000px] text-left">
+          <table className="w-full min-w-[900px] text-left">
 
             <thead>
               <tr className="border-b border-[#2A2A2A] bg-[#1D1D1D]">
                 {[
                   "Customer",
                   "Contact",
-                  "Interested Property",
                   "Budget",
                   "Source",
                   "Status",
@@ -300,13 +290,13 @@ const Leads = () => {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="8" className="py-16 text-center text-gray-400">
+                  <td colSpan="7" className="py-16 text-center text-gray-400">
                     Loading leads...
                   </td>
                 </tr>
               ) : filteredLeads.length === 0 ? (
                 <tr>
-                  <td colSpan="8" className="py-16 text-center">
+                  <td colSpan="7" className="py-16 text-center">
                     <Users size={32} className="mx-auto text-gray-600" />
 
                     <p className="mt-3 font-medium text-gray-300">
@@ -324,61 +314,63 @@ const Leads = () => {
                     key={lead._id}
                     className="border-b border-[#2A2A2A] transition-colors duration-200 hover:bg-[#202020]"
                   >
-
+                    {/* Customer */}
                     <td className="px-5 py-4">
                       <button
                         onClick={() => openLeadDetails(lead._id)}
                         className="text-left font-medium text-white transition-colors hover:text-[#C5A15A] hover:underline"
                       >
-                        {lead.customerName}
+                        {lead.customerName || "Unknown"}
                       </button>
 
                       <p className="mt-1 text-xs text-gray-500">
-                        ID: {lead._id.slice(-8)}
+                        ID: {lead._id?.slice(-8)}
                       </p>
                     </td>
 
+                    {/* Contact */}
                     <td className="px-5 py-4">
                       <a
-                        href={`tel:${lead.customerPhone}`}
+                        href={`tel:${lead.customerPhone || ""}`}
                         className="block text-sm text-gray-300 transition-colors hover:text-[#C5A15A]"
                       >
                         {lead.customerPhone || "N/A"}
                       </a>
 
                       <p className="mt-1 text-xs text-gray-500">
-                        {lead.customerEmail}
+                        {lead.customerEmail || "Email not provided"}
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-gray-300">
-                      {lead.projectInterested?.propertyName || "Not specified"}
-                    </td>
-
+                    {/* Budget */}
                     <td className="px-5 py-4 text-sm text-gray-300">
                       {lead.budget || "N/A"}
                     </td>
 
+                    {/* Source */}
                     <td className="px-5 py-4">
                       <span className="rounded-lg border border-[#333] bg-[#222] px-2.5 py-1 text-xs font-medium capitalize text-gray-300">
                         {lead.source || "Unknown"}
                       </span>
                     </td>
 
+                    {/* Status */}
                     <td className="px-5 py-4">
                       <span
                         className={`rounded-full border px-3 py-1 text-xs font-medium capitalize ${
                           statusStyles[lead.status] || "border-gray-700 text-gray-400"
                         }`}
                       >
-                        {lead.status}
+                        {lead.status || "Unknown"}
                       </span>
                     </td>
 
+                    {/* Date */}
                     <td className="px-5 py-4 text-sm text-gray-400">
                       {formatDate(lead.createdAt)}
                     </td>
 
+                    {/* Action */}
                     <td className="px-5 py-4">
                       <button
                         onClick={() => openLeadDetails(lead._id)}
@@ -388,7 +380,6 @@ const Leads = () => {
                         <Eye size={18} />
                       </button>
                     </td>
-
                   </tr>
                 ))
               )}

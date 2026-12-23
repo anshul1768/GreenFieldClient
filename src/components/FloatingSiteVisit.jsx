@@ -6,19 +6,16 @@ const initialFormData = {
   customerName: "",
   customerPhone: "",
   customerEmail: "",
-  projectInterested: "",
   budget: "",
   source: "website",
   status: "new",
   sessionId: null,
-  consentToContact: false,
 };
 
 const FloatingSiteVisit = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
 
-  const [projects, setProjects] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -30,30 +27,6 @@ const FloatingSiteVisit = () => {
   // Common input styling
   const inputClass =
     "w-full rounded-xl border border-[#244c3a]/15 bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-sm text-[#1c2922] placeholder:text-gray-400 caret-[#1c2922] outline-none focus:border-[#244c3a] focus:ring-1 focus:ring-[#244c3a]/20";
-
-  // Fetch projects
-  useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        setIsLoading(true);
-
-        const response = await api.get("/api/public/getprojects");
-
-        setProjects(response.data?.data || []);
-      } catch (error) {
-        console.error("Projects fetch error:", error);
-
-        setErrorMessage(
-          error.response?.data?.message ||
-            "Unable to load projects. Please try again."
-        );
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchProjects();
-  }, []);
 
   // Automatically open popup after scrolling
   useEffect(() => {
@@ -75,11 +48,11 @@ const FloatingSiteVisit = () => {
 
   // Handle form inputs
   const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
+    const { name, value } = e.target;
 
     setFormData((prev) => ({
       ...prev,
-      [name]: type === "checkbox" ? checked : value,
+      [name]: value,
     }));
 
     setErrorMessage("");
@@ -144,6 +117,7 @@ const FloatingSiteVisit = () => {
       setTimeout(() => {
         setIsClosing(true);
       }, 2000);
+
     } catch (error) {
       console.error("Site visit booking error:", error);
 
@@ -211,14 +185,14 @@ const FloatingSiteVisit = () => {
               Share your details and our team will get in touch with you.
             </p>
 
-            {/* Success */}
+            {/* Success Message */}
             {successMessage && (
               <div className="mt-5 rounded-xl bg-green-100 p-3 text-sm text-green-800">
                 {successMessage}
               </div>
             )}
 
-            {/* Error */}
+            {/* Error Message */}
             {errorMessage && (
               <div className="mt-5 rounded-xl bg-red-100 p-3 text-sm text-red-700">
                 {errorMessage}
@@ -285,37 +259,6 @@ const FloatingSiteVisit = () => {
                 />
               </div>
 
-              {/* Property */}
-              <div>
-                <label className="mb-2 block text-sm font-medium text-[#1c2922]">
-                  Interested Property *
-                </label>
-
-                <select
-                  name="projectInterested"
-                  value={formData.projectInterested}
-                  onChange={handleChange}
-                  required
-                  disabled={isLoading}
-                  className={`${inputClass} disabled:opacity-60`}
-                >
-                  <option value="">
-                    {isLoading
-                      ? "Loading projects..."
-                      : "Select a property"}
-                  </option>
-
-                  {projects.map((project) => (
-                    <option
-                      key={project._id}
-                      value={project._id}
-                    >
-                      {project.propertyName}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
               {/* Budget */}
               <div>
                 <label className="mb-2 block text-sm font-medium text-[#1c2922]">
@@ -329,41 +272,28 @@ const FloatingSiteVisit = () => {
                   className={inputClass}
                 >
                   <option value="">Select your budget</option>
-                  <option value="Below 25 Lakhs">Below ₹25 Lakhs</option>
-                  <option value="25-50 Lakhs">₹25 - 50 Lakhs</option>
-                  <option value="50-75 Lakhs">₹50 - 75 Lakhs</option>
+                  <option value="Below 25 Lakhs">
+                    Below ₹25 Lakhs
+                  </option>
+                  <option value="25-50 Lakhs">
+                    ₹25 - 50 Lakhs
+                  </option>
+                  <option value="50-75 Lakhs">
+                    ₹50 - 75 Lakhs
+                  </option>
                   <option value="75 Lakhs - 1 Crore">
                     ₹75 Lakhs - 1 Crore
                   </option>
-                  <option value="Above 1 Crore">Above ₹1 Crore</option>
+                  <option value="Above 1 Crore">
+                    Above ₹1 Crore
+                  </option>
                 </select>
               </div>
-
-              {/* Consent */}
-              <label className="flex items-start gap-3 text-sm leading-6 text-[#6c776f]">
-                <input
-                  type="checkbox"
-                  name="consentToContact"
-                  checked={formData.consentToContact}
-                  onChange={handleChange}
-                  required
-                  className="mt-1 h-4 w-4 accent-[#244c3a]"
-                />
-
-                <span>
-                  I agree to be contacted by Green Field Real Estate
-                  regarding my property enquiry.
-                </span>
-              </label>
 
               {/* Submit */}
               <button
                 type="submit"
-                disabled={
-                  isSubmitting ||
-                  isLoading ||
-                  projects.length === 0
-                }
+                disabled={isSubmitting || isLoading}
                 className="w-full rounded-full bg-[#244c3a] py-3 text-sm font-semibold text-white transition hover:bg-[#142e23] disabled:cursor-not-allowed disabled:opacity-60 sm:py-4"
               >
                 {isSubmitting

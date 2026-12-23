@@ -178,7 +178,7 @@ const Footer = () => {
                 className="flex items-center gap-3 break-all text-sm text-white/55 transition-colors hover:text-[#C5A15A]"
               >
                 <Mail size={18} className="shrink-0 text-[#C5A15A]" />
-                info@greenfieldrealty.com
+                info.greenfieldsfirozabad
               </a>
 
             </div>

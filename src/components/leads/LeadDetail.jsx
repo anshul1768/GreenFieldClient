@@ -17,11 +17,10 @@ import {
   RefreshCw,
   UserRound,
   History,
+  Trash2,
 } from "lucide-react";
 
 import api from "../../utils/axios";
-
-const gold = "#C5A15A";
 
 const statusStyles = {
   new: "bg-blue-500/10 text-blue-400 border-blue-500/20",
@@ -61,6 +60,9 @@ const LeadDetail = () => {
   const [note, setNote] = useState("");
   const [savingNote, setSavingNote] = useState(false);
 
+  const [deletingLead, setDeletingLead] = useState(false);
+
+  // Fetch Lead
   const fetchLead = async () => {
     try {
       setLoading(true);
@@ -81,6 +83,7 @@ const LeadDetail = () => {
     fetchLead();
   }, [id]);
 
+  // Update Lead Status
   const handleStatusUpdate = async () => {
     if (!status || status === lead.status) return;
 
@@ -103,7 +106,7 @@ const LeadDetail = () => {
 
       alert(
         error.response?.data?.message ||
-        "Unable to update lead status."
+          "Unable to update lead status."
       );
 
       setStatus(lead.status);
@@ -112,6 +115,7 @@ const LeadDetail = () => {
     }
   };
 
+  // Add Conversation Note
   const handleAddNote = async (e) => {
     e.preventDefault();
 
@@ -136,25 +140,60 @@ const LeadDetail = () => {
 
       alert(
         error.response?.data?.message ||
-        "Unable to save conversation."
+          "Unable to save conversation."
       );
     } finally {
       setSavingNote(false);
     }
   };
 
+  // Delete Lead
+  const handleDeleteLead = async () => {
+    const confirmDelete = window.confirm(
+      `Are you sure you want to delete lead "${lead.customerName}"?\n\nThis action cannot be undone.`
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+      setDeletingLead(true);
+
+      await api.delete(`/api/admin/leads/${id}/delete`);
+
+      alert("Lead deleted successfully!");
+
+      navigate("/admin/leads", { replace: true });
+    } catch (error) {
+      console.error("Delete lead error:", error);
+
+      alert(
+        error.response?.data?.message ||
+          "Unable to delete lead."
+      );
+    } finally {
+      setDeletingLead(false);
+    }
+  };
+
+  // Loading
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#101010]">
-        <RefreshCw className="animate-spin text-[#C5A15A]" size={30} />
+        <RefreshCw
+          className="animate-spin text-[#C5A15A]"
+          size={30}
+        />
       </div>
     );
   }
 
+  // Lead Not Found
   if (!lead) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#101010] text-white">
-        <h2 className="text-xl font-semibold">Lead not found</h2>
+        <h2 className="text-xl font-semibold">
+          Lead not found
+        </h2>
 
         <button
           onClick={() => navigate("/admin/leads")}
@@ -166,11 +205,16 @@ const LeadDetail = () => {
     );
   }
 
+  // Information Item
   const infoItem = (label, icon, value, extraClass = "") => (
     <div className="min-w-0">
       <p className={labelStyle}>{label}</p>
-      <div className={`mt-2 flex items-center gap-2 text-sm font-medium text-zinc-200 ${extraClass}`}>
+
+      <div
+        className={`mt-2 flex items-center gap-2 text-sm font-medium text-zinc-200 ${extraClass}`}
+      >
         {icon}
+
         <span className="break-all">{value}</span>
       </div>
     </div>
@@ -181,6 +225,7 @@ const LeadDetail = () => {
 
       {/* Header */}
       <div className="mb-7">
+
         <button
           onClick={() => navigate("/admin/leads")}
           className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-zinc-400 transition hover:text-[#C5A15A]"
@@ -190,6 +235,7 @@ const LeadDetail = () => {
         </button>
 
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+
           <div>
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               Lead Details
@@ -200,24 +246,50 @@ const LeadDetail = () => {
             </p>
           </div>
 
-          <span
-            className={`w-fit rounded-full border px-4 py-2 text-sm font-medium capitalize ${
-              statusStyles[lead.status] || ""
-            }`}
-          >
-            {lead.status}
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+
+            {/* Lead Status Badge */}
+            <span
+              className={`w-fit rounded-full border px-4 py-2 text-sm font-medium capitalize ${
+                statusStyles[lead.status] || ""
+              }`}
+            >
+              {lead.status}
+            </span>
+
+            {/* Delete Lead Button */}
+            <button
+              onClick={handleDeleteLead}
+              disabled={deletingLead}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm font-semibold text-red-400 transition hover:border-red-500/50 hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {deletingLead ? (
+                <RefreshCw
+                  size={17}
+                  className="animate-spin"
+                />
+              ) : (
+                <Trash2 size={17} />
+              )}
+
+              {deletingLead ? "Deleting..." : "Delete Lead"}
+            </button>
+
+          </div>
         </div>
       </div>
 
       {/* Customer Profile */}
       <div className={`mb-6 ${cardStyle}`}>
+
         <div className="flex flex-wrap items-center gap-4">
+
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#C5A15A]/20 bg-[#C5A15A]/10 text-[#C5A15A]">
             <UserRound size={30} />
           </div>
 
           <div className="min-w-0">
+
             <h2 className="text-xl font-semibold">
               {lead.customerName}
             </h2>
@@ -229,12 +301,14 @@ const LeadDetail = () => {
             <p className="mt-1 text-xs text-zinc-500">
               Created on {formatDateTime(lead.createdAt)}
             </p>
+
           </div>
         </div>
       </div>
 
       {/* Customer Information */}
       <div className={`mb-6 ${cardStyle}`}>
+
         <h2 className="mb-6 text-lg font-semibold">
           Customer Information
         </h2>
@@ -324,6 +398,7 @@ const LeadDetail = () => {
 
       {/* Status Update */}
       <div className={`mb-6 ${cardStyle}`}>
+
         <h2 className="mb-4 text-lg font-semibold">
           Update Lead Status
         </h2>
@@ -347,6 +422,7 @@ const LeadDetail = () => {
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C5A15A] px-5 py-3 text-sm font-semibold text-black transition hover:bg-[#d6b875] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Save size={17} />
+
             {updatingStatus ? "Updating..." : "Save Status"}
           </button>
 
@@ -355,6 +431,7 @@ const LeadDetail = () => {
 
       {/* Add Call Conversation */}
       <div className={`mb-6 ${cardStyle}`}>
+
         <h2 className="text-lg font-semibold">
           Add Call Conversation
         </h2>
@@ -375,6 +452,7 @@ const LeadDetail = () => {
           />
 
           <div className="mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+
             <p className="text-xs text-zinc-500">
               {note.length}/3000 characters
             </p>
@@ -385,10 +463,11 @@ const LeadDetail = () => {
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C5A15A] px-5 py-3 text-sm font-semibold text-black transition hover:bg-[#d6b875] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Save size={17} />
+
               {savingNote ? "Saving..." : "Save Conversation"}
             </button>
-          </div>
 
+          </div>
         </form>
       </div>
 
@@ -396,6 +475,7 @@ const LeadDetail = () => {
       <div className={cardStyle}>
 
         <div className="mb-6 flex items-center gap-3">
+
           <div className="rounded-xl border border-[#C5A15A]/20 bg-[#C5A15A]/10 p-3 text-[#C5A15A]">
             <History size={21} />
           </div>
@@ -409,9 +489,11 @@ const LeadDetail = () => {
               {lead.callNotes?.length || 0} conversations recorded
             </p>
           </div>
+
         </div>
 
         {lead.callNotes?.length > 0 ? (
+
           <div className="space-y-5">
 
             {[...lead.callNotes].reverse().map((item, index) => (
@@ -419,6 +501,7 @@ const LeadDetail = () => {
                 key={item._id || index}
                 className="relative border-l-2 border-[#C5A15A]/30 pl-5"
               >
+
                 <div className="absolute -left-[7px] top-1 h-3 w-3 rounded-full border-2 border-[#101010] bg-[#C5A15A]" />
 
                 <div className="rounded-xl border border-white/5 bg-[#202020] p-4">
@@ -428,7 +511,11 @@ const LeadDetail = () => {
                   </p>
 
                   <p className="mt-3 flex items-center gap-2 text-xs text-zinc-500">
-                    <CalendarDays size={14} className="text-[#C5A15A]" />
+                    <CalendarDays
+                      size={14}
+                      className="text-[#C5A15A]"
+                    />
+
                     {formatDateTime(item.createdAt)}
                   </p>
 
@@ -437,9 +524,15 @@ const LeadDetail = () => {
             ))}
 
           </div>
+
         ) : (
+
           <div className="rounded-xl border border-white/5 bg-[#202020] py-10 text-center">
-            <History size={30} className="mx-auto text-zinc-600" />
+
+            <History
+              size={30}
+              className="mx-auto text-zinc-600"
+            />
 
             <p className="mt-3 font-medium text-zinc-300">
               No conversations yet
@@ -448,7 +541,9 @@ const LeadDetail = () => {
             <p className="mt-1 text-sm text-zinc-500">
               Your call notes will appear here.
             </p>
+
           </div>
+
         )}
 
       </div>
