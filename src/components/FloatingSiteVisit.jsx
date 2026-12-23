@@ -27,6 +27,10 @@ const FloatingSiteVisit = () => {
 
   const [formData, setFormData] = useState(initialFormData);
 
+  // Common input styling
+  const inputClass =
+    "w-full rounded-xl border border-[#244c3a]/15 bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-sm text-[#1c2922] placeholder:text-gray-400 caret-[#1c2922] outline-none focus:border-[#244c3a] focus:ring-1 focus:ring-[#244c3a]/20";
+
   // Fetch projects
   useEffect(() => {
     const fetchProjects = async () => {
@@ -41,7 +45,7 @@ const FloatingSiteVisit = () => {
 
         setErrorMessage(
           error.response?.data?.message ||
-          "Unable to load projects. Please try again."
+            "Unable to load projects. Please try again."
         );
       } finally {
         setIsLoading(false);
@@ -98,10 +102,7 @@ const FloatingSiteVisit = () => {
 
   // Remove modal after closing animation
   const handleAnimationEnd = (e) => {
-    if (
-      e.target === e.currentTarget &&
-      isClosing
-    ) {
+    if (e.target === e.currentTarget && isClosing) {
       setIsOpen(false);
       setIsClosing(false);
       resetForm();
@@ -134,7 +135,7 @@ const FloatingSiteVisit = () => {
 
       setSuccessMessage(
         response.data?.message ||
-        "Your site visit has been booked successfully!"
+          "Your site visit has been booked successfully!"
       );
 
       setFormData(initialFormData);
@@ -143,13 +144,12 @@ const FloatingSiteVisit = () => {
       setTimeout(() => {
         setIsClosing(true);
       }, 2000);
-
     } catch (error) {
       console.error("Site visit booking error:", error);
 
       setErrorMessage(
         error.response?.data?.message ||
-        "Something went wrong. Please try again."
+          "Something went wrong. Please try again."
       );
     } finally {
       setIsSubmitting(false);
@@ -175,41 +175,41 @@ const FloatingSiteVisit = () => {
       {isOpen && (
         <div
           onClick={closeModal}
-          className={`site-visit-overlay fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-3 py-3 sm:px-4 sm:py-6 backdrop-blur-sm ${
-  isClosing ? "site-visit-overlay-close" : ""
-}`}
+          className={`site-visit-overlay fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-3 py-3 backdrop-blur-sm sm:px-4 sm:py-6 ${
+            isClosing ? "site-visit-overlay-close" : ""
+          }`}
           onAnimationEnd={handleAnimationEnd}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`site-visit-modal relative max-h-[88dvh] sm:max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#f7f7f2] p-4 sm:p-8 shadow-2xl ${
-  isClosing ? "site-visit-modal-close" : ""
-}`}
+            className={`site-visit-modal relative max-h-[88dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#f7f7f2] p-4 shadow-2xl sm:max-h-[90vh] sm:p-8 ${
+              isClosing ? "site-visit-modal-close" : ""
+            }`}
           >
             {/* Close Button */}
-            <div className="sticky top-0 z-30 -mt-4 -mx-4 mb-2 flex justify-end bg-[#f7f7f2] px-4 pt-2 sm:-mt-8 sm:-mx-8 sm:px-8 sm:pt-4">
-  <button
-    type="button"
-    onClick={closeModal}
-    disabled={isSubmitting || isClosing}
-    aria-label="Close site visit form"
-    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#244c3a]/10 text-2xl leading-none text-[#244c3a] transition hover:bg-[#244c3a] hover:text-white disabled:opacity-40"
-  >
-    ×
-  </button>
-</div>
+            <div className="sticky top-0 z-30 -mx-4 -mt-4 mb-2 flex justify-end bg-[#f7f7f2] px-4 pt-2 sm:-mx-8 sm:-mt-8 sm:px-8 sm:pt-4">
+              <button
+                type="button"
+                onClick={closeModal}
+                disabled={isSubmitting || isClosing}
+                aria-label="Close site visit form"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#244c3a]/10 text-2xl leading-none text-[#244c3a] transition hover:bg-[#244c3a] hover:text-white disabled:opacity-40"
+              >
+                ×
+              </button>
+            </div>
 
             <span className="text-xs font-semibold tracking-[0.25em] text-[#244c3a]">
               GREEN FIELD REAL ESTATE
             </span>
 
-            <h2 className="mt-2 sm:mt-3 font-serif text-2xl sm:text-3xl text-[#1c2922]">
-  Book Your Site Visit
-</h2>
+            <h2 className="mt-2 font-serif text-2xl text-[#1c2922] sm:mt-3 sm:text-3xl">
+              Book Your Site Visit
+            </h2>
 
-            <p className="mt-1 sm:mt-2 text-xs sm:text-sm leading-5 sm:leading-6 text-[#6c776f]">
-  Share your details and our team will get in touch with you.
-</p>
+            <p className="mt-1 text-xs leading-5 text-[#6c776f] sm:mt-2 sm:text-sm sm:leading-6">
+              Share your details and our team will get in touch with you.
+            </p>
 
             {/* Success */}
             {successMessage && (
@@ -227,7 +227,7 @@ const FloatingSiteVisit = () => {
 
             <form
               onSubmit={handleSubmit}
-              className="mt-5 sm:mt-7 space-y-3 sm:space-y-4"
+              className="mt-5 space-y-3 sm:mt-7 sm:space-y-4"
             >
               {/* Name */}
               <div>
@@ -243,7 +243,8 @@ const FloatingSiteVisit = () => {
                   placeholder="Enter your full name"
                   required
                   minLength={3}
-                  className="w-full rounded-xl border border-[#244c3a]/15 bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-sm outline-none focus:border-[#244c3a]"
+                  autoComplete="name"
+                  className={inputClass}
                 />
               </div>
 
@@ -262,7 +263,8 @@ const FloatingSiteVisit = () => {
                   pattern="[0-9]{10}"
                   maxLength={10}
                   required
-                  className="w-full rounded-xl border border-[#244c3a]/15 bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-sm outline-none focus:border-[#244c3a]"
+                  autoComplete="tel"
+                  className={inputClass}
                 />
               </div>
 
@@ -278,7 +280,8 @@ const FloatingSiteVisit = () => {
                   value={formData.customerEmail}
                   onChange={handleChange}
                   placeholder="Enter your email"
-                  className="w-full rounded-xl border border-[#244c3a]/15 bg-white px-3 sm:px-4 py-2.5 sm:py-3 text-sm outline-none focus:border-[#244c3a]"
+                  autoComplete="email"
+                  className={inputClass}
                 />
               </div>
 
@@ -294,7 +297,7 @@ const FloatingSiteVisit = () => {
                   onChange={handleChange}
                   required
                   disabled={isLoading}
-                  className="w-full rounded-xl border border-[#244c3a]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#244c3a] disabled:opacity-60"
+                  className={`${inputClass} disabled:opacity-60`}
                 >
                   <option value="">
                     {isLoading
@@ -323,7 +326,7 @@ const FloatingSiteVisit = () => {
                   name="budget"
                   value={formData.budget}
                   onChange={handleChange}
-                  className="w-full rounded-xl border border-[#244c3a]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#244c3a]"
+                  className={inputClass}
                 >
                   <option value="">Select your budget</option>
                   <option value="Below 25 Lakhs">Below ₹25 Lakhs</option>
@@ -344,18 +347,24 @@ const FloatingSiteVisit = () => {
                   checked={formData.consentToContact}
                   onChange={handleChange}
                   required
-                  className="mt-1 accent-[#244c3a]"
+                  className="mt-1 h-4 w-4 accent-[#244c3a]"
                 />
 
-                I agree to be contacted by Green Field Real Estate
-                regarding my property enquiry.
+                <span>
+                  I agree to be contacted by Green Field Real Estate
+                  regarding my property enquiry.
+                </span>
               </label>
 
               {/* Submit */}
               <button
                 type="submit"
-                disabled={isSubmitting || isLoading || projects.length === 0}
-                className="w-full rounded-full bg-[#244c3a] py-3 sm:py-4 text-sm font-semibold text-white transition hover:bg-[#142e23] disabled:cursor-not-allowed disabled:opacity-60"
+                disabled={
+                  isSubmitting ||
+                  isLoading ||
+                  projects.length === 0
+                }
+                className="w-full rounded-full bg-[#244c3a] py-3 text-sm font-semibold text-white transition hover:bg-[#142e23] disabled:cursor-not-allowed disabled:opacity-60 sm:py-4"
               >
                 {isSubmitting
                   ? "Submitting..."

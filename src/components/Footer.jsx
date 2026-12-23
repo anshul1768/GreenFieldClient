@@ -61,9 +61,9 @@ const Footer = () => {
           {/* Brand Section */}
           <div data-reveal className="sm:col-span-2 lg:col-span-1">
 
-            <a href="#home" className="inline-block">
+            <a href="/" className="inline-block">
               <h2 className="font-serif text-3xl font-semibold tracking-wide text-[#C5A15A]">
-                GREEN FIELD
+                GREEN FIELDS FIROZABAD
               </h2>
 
               <p className="mt-1 text-[10px] font-medium tracking-[0.35em] text-white/50">
@@ -74,7 +74,7 @@ const Footer = () => {
             <p className="mt-6 max-w-sm text-sm leading-7 text-white/50">
               Discover exceptional properties and find spaces that
               inspire better living. Your dream property begins with
-              Green Field Realty.
+              Green Fields Realty.
             </p>
 
             {/* Social Media */}
@@ -198,14 +198,14 @@ const Footer = () => {
 
           <div data-reveal className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
             <a
-              href="#home"
+              href="/"
               className="text-xs text-white/40 transition-colors hover:text-[#C5A15A] sm:text-sm"
             >
               Privacy Policy
             </a>
 
             <a
-              href="#home"
+              href="/"
               className="text-xs text-white/40 transition-colors hover:text-[#C5A15A] sm:text-sm"
             >
               Terms & Conditions
@@ -214,7 +214,7 @@ const Footer = () => {
 
           <a
             data-reveal
-            href="#home"
+            href="/"
             aria-label="Back to top"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C5A15A]/30 text-[#C5A15A] transition-all duration-300 hover:bg-[#C5A15A] hover:text-black"
           >

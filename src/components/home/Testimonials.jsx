@@ -210,7 +210,7 @@ const Testimonials = () => {
           </p>
 
           <p className="mt-3 text-[10px] uppercase tracking-[0.3em] text-[#C5A15A]">
-            Green Field Realty
+            Green Fields Firozabad
           </p>
         </div>
 

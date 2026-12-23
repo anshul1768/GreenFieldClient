@@ -111,7 +111,7 @@ const AdminDashboard = () => {
         <div className="flex h-20 items-center justify-between border-b border-[#33312A] px-6">
           <div>
             <h1 className="text-xl font-semibold tracking-[0.15em] text-[#D6B875]">
-              GREEN FIELD
+              GREEN FIELDS
             </h1>
             <p className="mt-1 text-[9px] tracking-[0.25em] text-[#A6A39A]">
               ADMINISTRATION
@@ -171,7 +171,7 @@ const AdminDashboard = () => {
 
           <div className="mt-4 rounded-2xl border border-[#33312A] bg-[#1C1B17] p-4">
             <p className="text-sm font-semibold text-[#D6B875]">
-              Green Field Realty
+              Green Field Firozabad.
             </p>
             <p className="mt-1 text-xs text-[#A6A39A]">
               Admin Management Panel
