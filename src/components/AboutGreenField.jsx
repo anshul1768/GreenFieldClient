@@ -240,7 +240,7 @@ const AboutGreenField = () => {
                 </a>
 
                 <a
-                  href="#contact"
+                  href="/site-visit-form"
                   className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-[#C5A15A]/50 bg-white/[0.03] px-7 py-4 text-sm font-semibold text-[#E8D39B] transition-all duration-300 hover:border-[#D5B46A] hover:bg-[#C5A15A]/10"
                 >
                   <CalendarDays size={17} />

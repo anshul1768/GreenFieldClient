@@ -20,6 +20,8 @@ import ContactSection from "./components/contact/ContactSection.jsx";
 import CreateAwards from "./pages/admin/CreateAwards.jsx";
 import CreateTestimonial from "./pages/admin/CreateTestimonial.jsx";
 import Gallery from "./components/gallery/Gallery.jsx";
+import FloatingSiteVisit from "./components/FloatingSiteVisit.jsx";
+import SiteVisitForm from "./components/SiteVisitForm.jsx";
 const App = () => {
   return (
     <BrowserRouter>
@@ -35,6 +37,7 @@ const App = () => {
           <Route path="/awardsdetail" element={<AwardsDetail/>}/>
           <Route path="/about" element={<AboutPage/>}/>
           <Route path="/contact" element={<ContactSection/>}/>
+          <Route path="/site-visit-form" element={<SiteVisitForm/>}/>
         </Route>
 
         {/* Admin Panel */}
